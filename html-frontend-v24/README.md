@@ -1,9 +1,9 @@
 # html-frontend-v24
 
-DK's current prototype (V38; the folder keeps its V24 name so the Render site is unchanged), served as its own static site. It uses the same backend
+DK's current prototype (V39; the folder keeps its V24 name so the Render site is unchanged), served as its own static site. It uses the same backend
 and the same database as `html-frontend` (V22), which stays as it is.
 
-- `index.html` — DK's prototype (now V38, from Chakra_v38_Prototype_112826_v1.html), unchanged (it already has
+- `index.html` — DK's prototype (now V39, from Chakra_v39_Prototype_112826_v1.html), unchanged (it already has
   `var USER_ACCOUNTS = [];` and `<script src="chakra-api.js"></script>`).
 - `chakra-api.js` — a copy of the V22 adapter with two V24 additions:
   - after tasks load it calls `remInit()`, which starts the reminders bell and Location AI mode;
@@ -23,6 +23,8 @@ V38 changes (adapter + backend):
   task came from) and `task_code` (its task ID). The backend adds these columns itself at startup
   (`backend/app/database.py`, add-only, `IF NOT EXISTS`).
 - Everything else new in V37/V38 (birthdays from Google Contacts, calendar) talks to Google directly.
+
+V39: remembers the Google sign-in on the phone until it expires; no backend change.
 
 Tasks are shared with the V22 site: a change in one shows in the other after a reload.
 

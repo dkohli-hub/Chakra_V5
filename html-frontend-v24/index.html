@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="Chakra">
 <meta name="theme-color" content="#0e1410">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>Karma Kshetra™ — DK · Chakra V38</title>
+<title>Karma Kshetra™ — DK · Chakra V39</title>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -995,10 +995,14 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;width:
 .sf-sel{margin-right:8px;transform:scale(1.25);}
 /* v38 */
 .bat2-col{position:relative;}
-.v37-pm-t{position:absolute;left:calc(50% + 26px);top:-9px;display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:11px;letter-spacing:.06em;color:var(--text-dim);cursor:pointer;min-height:26px;z-index:2;}
+.v37-pm-t{position:absolute;left:calc(50% + 64px);top:-9px;display:flex;align-items:center;gap:6px;white-space:nowrap;font-size:11px;letter-spacing:.06em;color:var(--text-dim);cursor:pointer;min-height:26px;z-index:2;}
 .v37-pm-t i{display:inline-block;width:32px;height:18px;border-radius:999px;background:#26332b;border:1px solid #3d4f43;position:relative;transition:background .2s;}
 .v37-pm-t i:after{content:'';position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#9aa7a0;transition:left .2s,background .2s;}
-.v37-pm-t.on i{background:#1A6B5A;border-color:#C9A84C;}
+.v37-pm-t{padding:3px 8px;border-radius:999px;background:rgba(224,86,86,.16);border:1px solid #E05656;}
+.v37-pm-t.on{background:rgba(47,128,237,.18);border-color:#2F80ED;}
+.v37-pm-t.on i{background:#2F80ED;border-color:#9CC4FF;}
+.v37-pm-t.on em{color:#9CC4FF;}
+.v37-pm-t:not(.on) em{color:#FF8A8A;}
 .v37-pm-t.on i:after{left:16px;background:#fff;}
 .v37-pm-t em{font-style:normal;font-weight:700;color:var(--text);min-width:24px;}
 .v37-bx{position:absolute;top:6px;right:8px;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.12);color:inherit;font-size:16px;cursor:pointer;}
@@ -1021,6 +1025,9 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;width:
 .v38-class[open] summary{margin-bottom:8px;}
 #taskDetailBox .fab-panel-actions{position:sticky;bottom:0;background:var(--surface,#121a15);padding-top:8px;}
 .v38-rt-ta{width:100%;min-height:38vh;max-height:55vh;overflow-y:auto;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:15px;line-height:1.5;resize:none;font-family:inherit;}
+
+#fabOverlay{align-items:center;}
+#fabOverlay .fab-panel{border-radius:20px;margin-bottom:14vh;padding-bottom:22px;max-height:70vh;overflow-y:auto;}
 </style>
 </head>
 <body>
@@ -1183,7 +1190,7 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;width:
 
 <script>
 // v14: the ONE place the app version lives. Title, header, login footer and the backup file all read it.
-var APP_VERSION = 38;
+var APP_VERSION = 39;
 (function(){ function stamp(){ document.title='Karma Kshetra™ — DK · Chakra V'+APP_VERSION; document.querySelectorAll('.app-ver').forEach(function(e){ e.textContent=APP_VERSION; }); }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',stamp); else stamp(); })();
 // ======================================================
@@ -5412,7 +5419,7 @@ function renderUtilities(){
 
 // ───────── About ─────────
 var ABOUT_INFO={
-  build:'Version 38', initiative:'Chakra — a SUTRA system by DK (House of DK)', verdate:'38 · '+APP_BUILD_DATE,
+  build:'Version 39', initiative:'Chakra — a SUTRA system by DK (House of DK)', verdate:'39 · '+APP_BUILD_DATE,
   calendars:HOME_CALS_NAMES(),
   apps:['Google Calendar','Google Contacts (only when WhatsApp is on)','Claude (the AI engine, through Chakra’s own server)','WhatsApp (opens a message for you to send)','Google Vision (only if a key is saved)']
 };
@@ -6334,8 +6341,8 @@ schedDetailHtml=function(t){
 
 // ═══════════ v37 LAYER (Chakra ver 37, 28 Nov 2026) ═══════════
 // Built from the Scheduled Routines build spec ver 3 (28 Nov 2026) on top of v36.
-APP_VERSION=38; APP_BUILD_DATE='11/28/26';
-try{ ABOUT_INFO.build='Version 38'; ABOUT_INFO.verdate='38 · '+APP_BUILD_DATE; ABOUT_INFO.calendars=HOME_CALS_NAMES(); ABOUT_INFO.apps.push('Birthdays and anniversaries come from your contacts, not from a calendar'); document.title='Karma Kshetra™ — DK · Chakra V38'; }catch(e){}
+APP_VERSION=39; APP_BUILD_DATE='11/28/26';
+try{ ABOUT_INFO.build='Version 39'; ABOUT_INFO.verdate='39 · '+APP_BUILD_DATE; ABOUT_INFO.calendars=HOME_CALS_NAMES(); ABOUT_INFO.apps.push('Birthdays and anniversaries come from your contacts, not from a calendar'); document.title='Karma Kshetra™ — DK · Chakra V38'; }catch(e){}
 function v37rand3(){ var c='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789', s=''; for(var i=0;i<3;i++) s+=c.charAt(Math.floor(Math.random()*c.length)); return s; }
 function v37txt(t){ return ((t.title||'')+'\n'+(t.details||'')); }
 
@@ -6441,7 +6448,10 @@ apiCall=function(content,ok,fail,img){
 var _renderCard37=renderCard;
 renderCard=function(t){
   var h=_renderCard37(t);
-  try{ if(t.bucketReason && t.bucketBy==='chakra' && (Date.now()-(t.bucketAt||0))<3*86400000) h=h.replace(/<\/div>\s*$/,'<div class="bk-why">'+esc(t.bucketReason)+'</div></div>'); }catch(e){}
+  try{ if(t.bucketReason && t.bucketBy==='chakra' && (Date.now()-(t.bucketAt||0))<3*86400000){
+    var i=h.indexOf('<div class="imeta">');
+    if(i>-1){ var j=h.indexOf('</div>',i); if(j>-1) h=h.slice(0,j+6)+'<div class="bk-why">'+esc(t.bucketReason)+'</div>'+h.slice(j+6); }
+  } }catch(e){}
   return h;
 };
 
@@ -6803,7 +6813,7 @@ schedCreateAuto=function(parent,info,run,ready){
 };
 
 // ── start-up: metadata for every record, light and pop-up state ──
-(function(){ function boot(){ var n=0, iv=setInterval(function(){ n++; if((state.tasks&&state.tasks.length)||n>30){ clearInterval(iv); try{ v37Backfill(); }catch(e){} } },1000); try{ document.title='Karma Kshetra™ — DK · Chakra V38'; document.querySelectorAll('.app-ver').forEach(function(e){ e.textContent='V38'; }); }catch(e){} }
+(function(){ function boot(){ var n=0, iv=setInterval(function(){ n++; if((state.tasks&&state.tasks.length)||n>30){ clearInterval(iv); try{ v37Backfill(); }catch(e){} } },1000); try{ document.title='Karma Kshetra™ — DK · Chakra V39'; document.querySelectorAll('.app-ver').forEach(function(e){ e.textContent='V39'; }); }catch(e){} }
   window.addEventListener('load',function(){ setTimeout(boot,2500); }); })();
 
 // ═══════════ v38 ADDITIONS ═══════════
@@ -6813,16 +6823,58 @@ function v38PopToggle(){
   return '<div class="v37-pm-t'+(on?' on':'')+'" id="v37Pm" role="switch" aria-checked="'+on+'" aria-label="All pop-ups" onclick="event.stopPropagation();popupsSet(!popupsOn());"><span>Pop-ups</span><i></i><em>'+(on?'ON':'OFF')+'</em></div>';
 }
 
+
+// ── v39: one Google sign-in per session (no account chooser on every Enter) ──
+var V39_ACCT='dh.kohli@gmail.com';
+function v39Save(tok,exp){ try{ localStorage.setItem('chakra_gtok_v1',JSON.stringify({t:tok,exp:exp})); }catch(e){} }
+function v39Restore(){ try{ var c=JSON.parse(localStorage.getItem('chakra_gtok_v1')||'null'); if(c&&c.t&&c.exp>Date.now()+90000){ _googleAccessToken=c.t; return true; } }catch(e){} return false; }
+v39Restore();
+var _gisInit39=_initGIS;
+_initGIS=function(){
+  try{
+    if(!_gisTokenClient && window.google && google.accounts && google.accounts.oauth2 && !google.accounts.oauth2._v39){
+      var oi=google.accounts.oauth2.initTokenClient;
+      google.accounts.oauth2.initTokenClient=function(cfg){
+        var cb=cfg.callback; cfg.hint=V39_ACCT;
+        cfg.callback=function(resp){ var ok=!!(resp&&resp.access_token); if(ok){ v39Save(resp.access_token,Date.now()+((+resp.expires_in||3600)*1000)); try{sessionStorage.setItem('chakra_gsilent','1');}catch(e){} } var r=cb(resp); if(window._v39w){ var w=window._v39w; window._v39w=null; try{ w(ok); }catch(e){} } return r; };
+        var ecb=cfg.error_callback; cfg.error_callback=function(err){ var r=ecb&&ecb(err); if(window._v39w){ var w=window._v39w; window._v39w=null; try{ w(false); }catch(e){} } return r; };
+        var cl=oi.call(google.accounts.oauth2,cfg), ra=cl.requestAccessToken;
+        cl.requestAccessToken=function(o){ o=o||{}; if(!o.hint) o.hint=V39_ACCT; return ra.call(cl,o); };
+        return cl;
+      };
+      google.accounts.oauth2._v39=true;
+    }
+  }catch(e){}
+  return _gisInit39();
+};
+function v39Valid(){ try{ var c=JSON.parse(localStorage.getItem('chakra_gtok_v1')||'null'); return !!(_googleAccessToken && c && c.t===_googleAccessToken && c.exp>Date.now()+90000); }catch(e){ return false; } }
+// ask Google once; consent=true re-asks for permissions (used when contacts access is missing)
+function v39Ask(consent,cb){
+  _initGIS();
+  if(!_gisTokenClient){ cb(false); return; }
+  if(!consent && v39Valid()){ cb(true); return; }
+  var done=false; window._v39w=function(ok){ if(done) return; done=true; cb(ok); };
+  setTimeout(function(){ if(!done){ done=true; window._v39w=null; cb(!!_googleAccessToken && !consent); } },45000);
+  _lightsAsk=true; setTimeout(function(){ _lightsAsk=false; },20000);
+  try{ _gisTokenClient.requestAccessToken(consent?{prompt:'consent'}:{}); }catch(e){ _lightsAsk=false; done=true; cb(false); }
+}
+var _hlAsk39=homeLightsAsk;
+homeLightsAsk=function(silent){
+  if(v39Valid()){ try{ homeLightsRefresh(); }catch(e){} return; }
+  if(silent){ var tried=false; try{ tried=sessionStorage.getItem('chakra_gsilent')==='1'; }catch(e){} if(tried){ try{ homeLightsSet({}); }catch(e){} return; } try{ sessionStorage.setItem('chakra_gsilent','1'); }catch(e){} }
+  return _hlAsk39(silent);
+};
+
 // ── Birthdays and anniversaries, read from contacts (Google People API) ──
 var BD={list:null,at:0,busy:false,msg:''};
 function bdLoadCache(){ try{ var c=JSON.parse(localStorage.getItem('chakra_bdays_v1')||'null'); if(c&&c.list){ BD.list=c.list; BD.at=c.at||0; } }catch(e){} }
-function bdFetch(done){
+function bdFetch(done,retried){
   if(typeof _googleAccessToken==='undefined' || !_googleAccessToken){ BD.msg='Connect Google to read contacts.'; if(done) done(false); return; }
   if(BD.busy) return; BD.busy=true; BD.msg='Reading contacts…';
   var out=[];
   function page(tok){
     fetch('https://people.googleapis.com/v1/people/me/connections?personFields=names,birthdays,events,phoneNumbers&pageSize=1000'+(tok?'&pageToken='+encodeURIComponent(tok):''),{headers:{Authorization:'Bearer '+_googleAccessToken}})
-    .then(function(r){ if(r.status===401){ _googleAccessToken=null; } if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+    .then(function(r){ if(r.status===401){ _googleAccessToken=null; try{localStorage.removeItem('chakra_gtok_v1');}catch(e){} } if(!r.ok){ return r.text().then(function(tx){ var m='',rs='',st=''; try{ var j=JSON.parse(tx); m=(j.error&&j.error.message)||''; st=(j.error&&j.error.status)||''; rs=JSON.stringify((j.error&&j.error.details)||''); }catch(e){} var er=new Error('http '+r.status); er.code=r.status; er.m=m; er.all=(m+' '+st+' '+rs); throw er; }); } return r.json(); })
     .then(function(j){
       (j.connections||[]).forEach(function(p){
         var n=(p.names&&p.names[0])||{}, name=n.displayName||((n.givenName||'')+' '+(n.familyName||'')).trim(); if(!name) return;
@@ -6832,7 +6884,16 @@ function bdFetch(done){
       });
       if(j.nextPageToken) page(j.nextPageToken);
       else { BD.list=out; BD.at=Date.now(); BD.busy=false; BD.msg=''; try{ localStorage.setItem('chakra_bdays_v1',JSON.stringify({at:BD.at,list:out})); }catch(e){} bdPaint(); if(done) done(true); }
-    }).catch(function(e){ BD.busy=false; BD.msg='Could not read contacts ('+(e&&e.message||'error')+'). Tap Refresh.'; bdPaint(); if(done) done(false); });
+    }).catch(function(e){
+      BD.busy=false;
+      var all=(e&&e.all)||'';
+      if(e&&e.code===401 && !retried){ BD.msg='Signing in to Google…'; bdPaint(); v39Ask(true,function(ok){ if(ok) bdFetch(done,true); else { BD.msg='Google sign-in did not finish. Tap Connect.'; bdPaint(); if(done) done(false); } }); return; }
+      if(e&&e.code===403 && /SERVICE_DISABLED|has not been used|is disabled|accessNotConfigured/i.test(all)){ BD.msg='Google People API is switched off in Chakra’s Google project. This one is for Mayur: enable the People API in Google Cloud. ('+(e.m||'').slice(0,90)+')'; }
+      else if(e&&e.code===403 && !retried){ BD.msg='Asking Google for permission to read contacts…'; bdPaint(); v39Ask(true,function(ok){ if(ok) bdFetch(done,true); else { BD.msg='Contacts permission was not given. Tap Connect and tick the Contacts box.'; bdPaint(); if(done) done(false); } }); return; }
+      else if(e&&e.code===403){ BD.msg='Google refused contacts (403): '+((e.m||'').slice(0,110)||'no reason given')+'. Tell Mayur if this stays.'; }
+      else BD.msg='Could not read contacts ('+(e&&e.message||'error')+'). Tap Refresh.';
+      bdPaint(); if(done) done(false);
+    });
   }
   page(null);
 }
@@ -6851,8 +6912,8 @@ function bdWish(i){
 }
 function bdConnect(){
   if(_googleAccessToken){ bdFetch(); return; }
-  try{ homeLightsConnect(); }catch(e){}
-  var n=0, iv=setInterval(function(){ n++; if(_googleAccessToken){ clearInterval(iv); bdFetch(); } else if(n>25){ clearInterval(iv); BD.msg='Google did not connect. Tap Connect to try again.'; bdPaint(); } },1000);
+  BD.msg='Connecting to Google…'; bdPaint();
+  v39Ask(false,function(ok){ if(ok) bdFetch(); else { BD.msg='Google did not connect. Tap Connect to try again.'; bdPaint(); } });
 }
 function bdPaint(){
   var p=document.getElementById('pane-today'); if(!p) return; var old=document.getElementById('v38Bd'); if(old) old.remove();
