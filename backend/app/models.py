@@ -56,3 +56,11 @@ class Task(Base):
     snooze_until = Column(BigInteger, nullable=True)
     ignore_until = Column(BigInteger, nullable=True)
     schedule = Column(JSON, nullable=True)
+    # V38: why/who/when Chakra filed the bucket, why a date moved, where the task came
+    # from, and its task ID. Columns are added at startup by database.init_db.
+    bucket_reason = Column(Text, nullable=True)
+    bucket_by = Column(Text, nullable=True)
+    bucket_at = Column(BigInteger, nullable=True)
+    date_reason = Column(Text, nullable=True)
+    source_url = Column(Text, nullable=True)
+    task_code = Column(Text, nullable=True)

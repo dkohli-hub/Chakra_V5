@@ -17,7 +17,22 @@ async def get_db():
         yield session
 
 
+# V38: six optional task columns. Add-only and IF NOT EXISTS, so this never
+# changes or removes a row and does nothing once the columns exist.
+_V38_COLUMNS = [
+    "ALTER TABLE tasks ADD COLUMN IF NOT EXISTS bucket_reason TEXT",
+    "ALTER TABLE tasks ADD COLUMN IF NOT EXISTS bucket_by TEXT",
+    "ALTER TABLE tasks ADD COLUMN IF NOT EXISTS bucket_at BIGINT",
+    "ALTER TABLE tasks ADD COLUMN IF NOT EXISTS date_reason TEXT",
+    "ALTER TABLE tasks ADD COLUMN IF NOT EXISTS source_url TEXT",
+    "ALTER TABLE tasks ADD COLUMN IF NOT EXISTS task_code TEXT",
+]
+
+
 async def init_db():
+    from sqlalchemy import text
     async with engine.begin() as conn:
         from . import models  # noqa: F401
         await conn.run_sync(Base.metadata.create_all)
+        for ddl in _V38_COLUMNS:
+            await conn.execute(text(ddl))

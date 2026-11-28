@@ -88,6 +88,12 @@ async def create_task(
         snooze_until=body.snooze_until,
         ignore_until=body.ignore_until,
         schedule=body.schedule,
+        bucket_reason=body.bucket_reason,
+        bucket_by=body.bucket_by,
+        bucket_at=body.bucket_at,
+        date_reason=body.date_reason,
+        source_url=body.source_url,
+        task_code=body.task_code,
     )
     db.add(task)
     await db.commit()
@@ -220,6 +226,12 @@ async def bulk_import(
                 snooze_until=raw.get("snooze_until") or raw.get("snoozeUntil"),
                 ignore_until=raw.get("ignore_until") or raw.get("ignoreUntil"),
                 schedule=raw.get("schedule"),
+                bucket_reason=raw.get("bucket_reason") or raw.get("bucketReason"),
+                bucket_by=raw.get("bucket_by") or raw.get("bucketBy"),
+                bucket_at=raw.get("bucket_at") or raw.get("bucketAt"),
+                date_reason=raw.get("date_reason") or raw.get("dateReason"),
+                source_url=raw.get("source_url") or raw.get("sourceUrl"),
+                task_code=(str(raw.get("task_code") or raw.get("taskCode")) if (raw.get("task_code") or raw.get("taskCode")) else None),
             )
             db.add(t)
             added += 1

@@ -42,6 +42,12 @@ class TaskCreate(BaseModel):
     snooze_until: Optional[int] = None
     ignore_until: Optional[int] = None
     schedule: Optional[Any] = None
+    bucket_reason: Optional[str] = None
+    bucket_by: Optional[str] = None
+    bucket_at: Optional[int] = None
+    date_reason: Optional[str] = None
+    source_url: Optional[str] = None
+    task_code: Optional[str] = None
 
 
 class TaskUpdate(BaseModel):
@@ -82,6 +88,12 @@ class TaskUpdate(BaseModel):
     snooze_until: Optional[int] = None
     ignore_until: Optional[int] = None
     schedule: Optional[Any] = None
+    bucket_reason: Optional[str] = None
+    bucket_by: Optional[str] = None
+    bucket_at: Optional[int] = None
+    date_reason: Optional[str] = None
+    source_url: Optional[str] = None
+    task_code: Optional[str] = None
 
 
 class TaskOut(BaseModel):
@@ -125,6 +137,12 @@ class TaskOut(BaseModel):
     snooze_until: Optional[int] = None
     ignore_until: Optional[int] = None
     schedule: Optional[Any] = None
+    bucket_reason: Optional[str] = None
+    bucket_by: Optional[str] = None
+    bucket_at: Optional[int] = None
+    date_reason: Optional[str] = None
+    source_url: Optional[str] = None
+    task_code: Optional[str] = None
 
     class Config:
         from_attributes = True
