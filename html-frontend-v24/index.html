@@ -1073,6 +1073,44 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;width:
 .v41-ov{z-index:10060;align-items:center;}
 .v41-ov .v41-box{border-radius:18px;margin:0 14px;}
 </style>
+<style id="v43css">
+/* v43: Align tasks */
+.v43-ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9500;display:flex;align-items:flex-end;justify-content:center;padding:0}
+.v43-card{background:var(--surface,#1c1c22);color:var(--text,#eee);width:100%;max-width:480px;max-height:90vh;display:flex;flex-direction:column;border-radius:16px 16px 0 0;border-top:6px solid #9B3FC4;box-shadow:0 -8px 40px rgba(0,0,0,.45)}
+.v43-hd{display:flex;justify-content:space-between;align-items:center;padding:12px 14px 4px;font-size:16px}
+.v43-x{border:0;background:none;color:inherit;font-size:20px;padding:4px 8px;cursor:pointer}
+.v43-sub{padding:0 14px 8px;font-size:12.5px;opacity:.8;line-height:1.4}
+.v43-q{margin:0 14px 8px;padding:10px;border-radius:10px;border:1px solid var(--border,#444);background:var(--surface2,#25252c);color:inherit;font-size:14px}
+.v43-body{overflow-y:auto;padding:0 14px 8px;flex:1}
+.v43-gh{display:flex;justify-content:space-between;align-items:center;margin:12px 0 4px;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#C58BE6}
+.v43-gh button{border:1px solid #9B3FC4;background:none;color:#C58BE6;border-radius:12px;padding:3px 10px;font-size:12px}
+.v43-row{display:flex;gap:10px;align-items:flex-start;padding:9px 8px;margin:4px 0;border-radius:10px;border:1px solid var(--border,#3a3a44);background:var(--surface2,#25252c)}
+.v43-row.on{border-color:#9B3FC4;background:rgba(155,63,196,.14)}
+.v43-row.warn{border-color:#F2A900}
+.v43-row input{margin-top:3px;width:20px;height:20px;accent-color:#9B3FC4;flex:none}
+.v43-rt{font-size:14px;line-height:1.35;display:flex;flex-direction:column}
+.v43-rt small{opacity:.65;font-size:11.5px;margin-top:2px}
+.v43-rt em{font-style:normal;color:#F2A900;font-size:12px;margin-top:3px}
+.v43-note{font-size:12.5px;opacity:.85;margin:8px 0;line-height:1.4}.v43-note.sm{font-size:11.5px;opacity:.6}.v43-note.c{text-align:center}
+.v43-warn{font-size:12.5px;color:#F2A900;margin:8px 0;line-height:1.4}
+.v43-ft{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 14px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--border,#3a3a44);font-size:13px}
+.v43-go,.v43-bk{border:0;border-radius:12px;padding:11px 18px;font-size:14px;font-weight:700;background:#9B3FC4;color:#fff}
+.v43-bk{background:var(--surface3,#34343c);color:inherit}.v43-go[disabled]{opacity:.35}
+.v43-chips{display:flex;gap:8px;margin:8px 0}.v43-chips button{flex:1;padding:10px;border-radius:12px;border:1px solid #9B3FC4;background:none;color:inherit;font-size:13px}.v43-chips button.on{background:#9B3FC4;color:#fff}
+.v43-dates{display:flex;gap:10px}.v43-dates label{flex:1;font-size:11.5px;opacity:.85;display:flex;flex-direction:column;gap:4px}.v43-dates input{padding:9px;border-radius:10px;border:1px solid var(--border,#444);background:var(--surface2,#25252c);color:inherit;font-size:14px}
+.v43-badge{display:inline-block;background:#9B3FC4;color:#fff;border-radius:10px;padding:2px 8px;font-size:11.5px;font-weight:800;letter-spacing:.04em;margin-right:6px;cursor:pointer}
+.v43-badge.big{font-size:16px;padding:5px 14px;border-radius:14px}.v43-big{text-align:center;margin:22px 0 8px}
+.v43-det .row{display:flex;gap:8px;margin-top:8px}.v43-det .row button{flex:1;padding:9px;border-radius:10px;border:1px solid #9B3FC4;background:none;color:inherit;font-size:13px}.v43-dn{font-size:12.5px;opacity:.8}
+.v43-wrap{margin:8px 0;display:flex;flex-wrap:wrap;gap:8px}
+.v43-btn{flex:1;min-width:140px;padding:12px;border-radius:12px;border:0;background:#9B3FC4;color:#fff;font-size:14px;font-weight:700}.v43-btn.alt{background:none;border:1px solid #9B3FC4;color:#C58BE6}
+.v43-live{width:100%;font-size:12.5px;padding:8px 10px;border-radius:10px;background:rgba(155,63,196,.14);cursor:pointer}
+.v43-g{margin:10px 0;border:1px solid #9B3FC4;border-radius:12px;padding:10px;background:rgba(155,63,196,.08)}.v43-g.fin{opacity:.55}
+.v43-gt{display:flex;align-items:center;gap:8px;cursor:pointer}.v43-gm{flex:1;font-size:12.5px;opacity:.85}.v43-ar{opacity:.7}
+.v43-pb{height:5px;background:rgba(255,255,255,.12);border-radius:3px;margin-top:8px;overflow:hidden}.v43-pb i{display:block;height:100%;background:#9B3FC4}
+.v43-tree{margin-top:8px}.v43-n{display:flex;gap:6px;margin:4px 0}.v43-br{width:18px;flex:none;color:#C58BE6;font-size:16px;line-height:1.2}
+.v43-nb{flex:1;border-left:3px solid;padding-left:8px}.v43-nt{font-size:14px;cursor:pointer;line-height:1.35}.v43-nt.dn{text-decoration:line-through;opacity:.6}.v43-nt small{display:block;font-size:11px;margin-top:1px}
+.v43-d{font-size:12.5px;margin:6px 0;padding:8px;border-radius:8px;background:var(--surface2,#25252c);line-height:1.45}.v43-d button{margin-top:6px;padding:6px 12px;border-radius:8px;border:1px solid #9B3FC4;background:none;color:inherit;font-size:12.5px}
+</style>
 <style id="v42css">
 .v41-pin .v40-b{white-space:nowrap;flex:none;}
 .v41-pin .v40-in{flex:1 1 auto;min-width:0;width:auto;}
@@ -7525,6 +7563,198 @@ deckRender=function(){
   }catch(e){}
 };
 (function(){ window.addEventListener('load',function(){ setTimeout(function(){ try{ document.title='Karma Kshetra™ — DK · Chakra V42'; document.querySelectorAll('.app-ver').forEach(function(e){ e.textContent='V42'; }); }catch(e){} },5500); }); })();
+
+// ═══════════ v43 LAYER (DK, 29 Nov 2026) — ALIGN TASKS (super tasks, ST_ + 3 characters) ═══════════
+// DK's rules: similar-context tasks are ticked by DK, get one ST_ code (3 letters or digits, no names), live in the notes,
+// move together to a date or date range, still close one by one, show in purple on cards and pop-ups, and have their own tree.
+APP_VERSION=43; APP_BUILD_DATE='11/29/26';
+try{ ABOUT_INFO.build='Version 43'; ABOUT_INFO.verdate='43 · '+APP_BUILD_DATE; document.title='Karma Kshetra™ — DK · Chakra V43'; }catch(e){}
+var V43={sel:{},q:'',groups:null,src:'',step:1,from:'',to:'',skip:{},busy:false,done:null,openG:null,openT:null};
+var V43_COL='#9B3FC4';
+var V43_BCOL={Karya:'#E07A5F',Dhairya:'#F2A900',Vishram:'#6BCB77',Manan:'#5BA3D9',Manthan:'#C9A84C',Tyaga:'#9AA0A6',Prarabdha:'#B07CC6'};
+function v43Code(t){ if(!t) return ''; if(t.superTaskId && /^ST_[A-Z0-9]{3}$/.test(t.superTaskId)) return t.superTaskId; var m=/Super Task ID:\s*(ST_[A-Z0-9]{3})/.exec(t.details||''); return m?m[1]:''; }
+var _ct43=v37CodeTaken;
+v37CodeTaken=function(c3){ if(_ct43(c3)) return true; return state.tasks.some(function(t){ return v43Code(t)==='ST_'+c3; }); };
+function v43NewCode(){ for(var i=0;i<400;i++){ var c=v37rand3(); if(!v37CodeTaken(c)) return 'ST_'+c; } return null; }
+function v43Eligible(t){ return !!t && !t.completed && topArea(t)!=='ITC' && !v43Code(t); }
+function v43Fmt(ymd){ var d=_ddParse(ymd); if(!d) return ''; return ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getDay()]+' '+d.getDate()+' '+['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getMonth()]; }
+function v43Members(code){ return state.tasks.filter(function(t){ return v43Code(t)===code; }); }
+function v43AllCodes(){ var seen={},out=[]; state.tasks.forEach(function(t){ var c=v43Code(t); if(c&&!seen[c]){ seen[c]=1; out.push(c); } }); return out; }
+function v43Window(code){ var w=''; v43Members(code).some(function(t){ var m=/Super Task window:\s*(\d{4}-\d{2}-\d{2})(?:\s+to\s+(\d{4}-\d{2}-\d{2}))?/.exec(t.details||''); if(m){ w=m[1]+'|'+(m[2]||m[1]); return true; } return false; }); var p=w.split('|'); return w?{from:p[0],to:p[1]}:null; }
+function v43Words(t){ var s=String(t.title||'').toLowerCase().replace(/\[[a-z0-9]{3}\]/g,' ').split(/[^a-z0-9à-ɏ]+/), o=[]; s.forEach(function(w){ if(w.length>2 && !V42_STOP[w] && o.indexOf(w)<0) o.push(w); }); return o; }
+function v43Local(list){
+  var par=list.map(function(_,i){return i;}); function f(i){ while(par[i]!==i){ par[i]=par[par[i]]; i=par[i]; } return i; }
+  var W=list.map(v43Words), cnt={}; W.forEach(function(ws){ ws.forEach(function(w){ cnt[w]=(cnt[w]||0)+1; }); });
+  var first={}; W.forEach(function(ws,i){ ws.forEach(function(w){ if(cnt[w]<2||cnt[w]>8) return; if(first[w]===undefined) first[w]=i; else par[f(i)]=f(first[w]); }); });
+  var g={}; list.forEach(function(t,i){ var r=f(i); (g[r]=g[r]||[]).push(t.id); });
+  return Object.keys(g).map(function(k){return g[k];}).filter(function(a){return a.length>1;}).sort(function(a,b){return b.length-a.length;}).slice(0,8);
+}
+function v43Suggest(){
+  var list=state.tasks.filter(v43Eligible).slice(-80); V43.groups=null; V43.src='';
+  if(list.length<2){ V43.groups=[]; return; }
+  var local=v43Local(list); V43.busy=true;
+  var lines=list.map(function(t,i){ var n=String(t.details||'').replace(/^(Booking ID|Super ID|Task ID|Super Task ID|Super Task window):.*$/gm,'').replace(/\s+/g,' ').trim().slice(0,60); return (i+1)+'. '+String(t.title||'').slice(0,90)+(n?' — '+n:''); }).join('\n');
+  var prompt='Below are open tasks. Group tasks that belong to the same context and could be done in one sitting (same place, same person, same app or project, same kind of errand). Use only the numbers. Reply with JSON only: an array of arrays of numbers, each inner array has at least 2 numbers, at most 8 groups, no task in two groups. If nothing belongs together reply [].\n'+lines;
+  var done=false;
+  function fin(groups,src){ if(done) return; done=true; V43.busy=false; V43.groups=groups; V43.src=src; if(document.getElementById('v43Ov')) v43Render(); }
+  try{
+    apiCall(prompt,function(txt){
+      var m=/\[[\s\S]*\]/.exec(txt), arr=null; try{ arr=JSON.parse(m?m[0]:txt); }catch(e){}
+      if(!Array.isArray(arr)){ fin(local,'local'); return; }
+      var used={}, g=[]; arr.forEach(function(a){ if(!Array.isArray(a)) return; var ids=[]; a.forEach(function(n){ var t=list[(+n)-1]; if(t&&!used[t.id]){ used[t.id]=1; ids.push(t.id); } }); if(ids.length>1) g.push(ids); });
+      fin(g.slice(0,8),'ai');
+    },function(){ fin(local,'local'); });
+  }catch(e){ fin(local,'local'); }
+}
+function v43Close(){ var o=document.getElementById('v43Ov'); if(o) o.remove(); V43.busy=false; }
+function v43Ov(){ var o=document.getElementById('v43Ov'); if(!o){ o=document.createElement('div'); o.id='v43Ov'; o.className='v43-ov'; o.onclick=function(e){ if(e.target===o) v43Close(); }; document.body.appendChild(o); } return o; }
+function v43Open(){ V43.sel={}; V43.q=''; V43.step=1; V43.from=''; V43.to=''; V43.skip={}; V43.done=null; v43Ov(); v43Render(); v43Suggest(); }
+function v43Row(t){
+  var on=!!V43.sel[t.id];
+  return '<label class="v43-row'+(on?' on':'')+'"><input type="checkbox" '+(on?'checked ':'')+'onchange="v43Tick(\''+t.id+'\',this.checked)"><span class="v43-rt">'+esc(t.shortTitle||t.title)+'<small>'+effW(t)+' · '+esc(t.timeHorizon||'no date')+' · '+esc(t.bucket||'')+'</small></span></label>';
+}
+function v43Tick(id,on){ if(on) V43.sel[id]=1; else delete V43.sel[id]; v43Render(true); }
+function v43TickGroup(i){ var g=(V43.groups||[])[i]||[]; var all=g.every(function(id){return V43.sel[id];}); g.forEach(function(id){ if(all) delete V43.sel[id]; else V43.sel[id]=1; }); v43Render(true); }
+function v43Q(v){ V43.q=v; v43Render(true,true); }
+function v43Render(keep,fromSearch){
+  var o=v43Ov(), box=o.querySelector('.v43-body'), sc=box?box.scrollTop:0, h='';
+  if(V43.done){ o.innerHTML=v43DoneHtml(); return; }
+  if(V43.step===2){ o.innerHTML=v43Step2(); return; }
+  var all=state.tasks.filter(v43Eligible), q=V43.q.trim().toLowerCase();
+  var match=function(t){ return !q || (String(t.title||'')+' '+String(t.details||'')).toLowerCase().indexOf(q)>=0; };
+  var shownIds={}, grp='';
+  if(!q){
+    (V43.groups||[]).forEach(function(g,i){ var ts=g.map(function(id){return tdTask(id);}).filter(Boolean); if(ts.length<2) return; ts.forEach(function(t){ shownIds[t.id]=1; });
+      grp+='<div class="v43-gh"><b>Looks alike · '+ts.length+' tasks</b><button type="button" onclick="v43TickGroup('+i+')">Tick all</button></div>'+ts.map(v43Row).join(''); });
+  }
+  var rest=all.filter(function(t){ return !shownIds[t.id] && match(t); });
+  var n=Object.keys(V43.sel).length;
+  h='<div class="v43-card" role="dialog" aria-label="Align tasks"><div class="v43-hd"><b>🧩 Align tasks</b><button type="button" class="v43-x" onclick="v43Close()" aria-label="Close">✕</button></div>'
+   +'<div class="v43-sub">Tick the tasks that belong together. They get one code, ST_ and 3 characters, and move to the same days.</div>'
+   +'<input class="v43-q" type="search" id="v43Q" placeholder="Find tasks by a word, for example Saarthi" value="'+esc(V43.q)+'" oninput="v43Q(this.value)">'
+   +'<div class="v43-body">'
+   +(V43.busy&&!q?'<div class="v43-note">Looking for tasks that look alike…</div>':'')
+   +(!q&&V43.groups&&!V43.groups.length&&!V43.busy?'<div class="v43-note">No obvious matches. Tick tasks from the list below, or search by a word.</div>':'')
+   +grp
+   +(rest.length?'<div class="v43-gh"><b>'+(q?'Matching open tasks':'Other open tasks')+'</b><span>'+rest.length+'</span></div>'+rest.map(v43Row).join(''):(q?'<div class="v43-note">No open task matches that word.</div>':''))
+   +'<div class="v43-note sm">Only task titles and the first words of the notes are read to find matches. ITC tasks are never used, and a task can sit in one group only.'+(V43.src==='local'?' (Matched by shared words, the AI engine was not used.)':'')+'</div>'
+   +'</div><div class="v43-ft"><span>'+n+' ticked</span><button type="button" class="v43-go" '+(n<2?'disabled ':'')+'onclick="v43Next()">Next ›</button></div></div>';
+  o.innerHTML=h;
+  var nb=o.querySelector('.v43-body'); if(nb&&keep) nb.scrollTop=sc;
+  if(fromSearch){ var qi=document.getElementById('v43Q'); if(qi){ qi.focus(); try{ qi.setSelectionRange(qi.value.length,qi.value.length); }catch(e){} } }
+}
+function v43Next(){ if(Object.keys(V43.sel).length<2) return; V43.step=2; V43.skip={}; v43Render(); }
+function v43Back(){ V43.step=1; v43Render(); }
+function v43Weekend(off){ var n=startOfDay(nowWall()), d=n.getDay(), toSat=(6-d+7)%7; var sat=addDays(n,toSat+7*off), sun=addDays(sat,1); if(off===0 && d===0){ return [ymdOf(n),ymdOf(n)]; } return [ymdOf(sat),ymdOf(sun)]; }
+function v43Pick(k){ var r; if(k==='we') r=v43Weekend(0); else if(k==='we2') r=v43Weekend(1); else return; V43.from=r[0]; V43.to=r[1]; v43Render(); }
+function v43Date(which,v){ V43[which]=v; if(which==='from' && (!V43.to || V43.to<v)) V43.to=v; v43Render(); }
+function v43Check(){
+  var ids=Object.keys(V43.sel), ts=ids.map(tdTask).filter(Boolean), res={issues:{},cap:'',days:0};
+  if(!V43.from||!V43.to) return res;
+  ts.forEach(function(t){ var is=[];
+    if(t.dueDate && !t.noDateGiven && t.dueDate<V43.to) is.push('Its own date is '+v43Fmt(t.dueDate)+', earlier than '+v43Fmt(V43.to)+'.');
+    if(v37Codes(t).b) is.push('Has a booking ID ['+v37Codes(t).b+'], so it may be tied to a fixed appointment or place.');
+    if(t.dueTime && t.dueDate) is.push('Has a set time ('+t.dueTime+').');
+    if(is.length) res.issues[t.id]=is; });
+  var a=_ddParse(V43.from), b=_ddParse(V43.to), days=Math.min(14,Math.round((b-a)/86400000)+1); res.days=days;
+  var ex=0, set={}; ts.forEach(function(t){ set[t.id]=1; });
+  for(var i=0;i<days;i++){ var day=addDays(a,i); state.tasks.forEach(function(t){ if(t.completed||set[t.id]) return; var D=null; try{ D=dueMoment(t); }catch(e){} if(D&&sameDay(D,day)) ex+=(W_MIN[effW(t)]||30); }); }
+  var g=0; ts.forEach(function(t){ var inc=V43.skip[t.id]===true?false:(V43.skip[t.id]===false?true:!res.issues[t.id]); if(inc) g+=(W_MIN[effW(t)]||30); });
+  var capT=days*V37_HEAVY_MIN; res.ex=ex; res.g=g; res.capT=capT;
+  if(ex+g>capT) res.cap='Those days already carry about '+(Math.round(ex/6)/10)+' h of work. This group adds about '+(Math.round(g/6)/10)+' h. A heavy day is '+(V37_HEAVY_MIN/60)+' h, so '+days+' day'+(days>1?'s':'')+' hold about '+(capT/60)+' h.';
+  return res;
+}
+function v43IsIn(t,res){ if(V43.skip[t.id]===true) return false; if(V43.skip[t.id]===false) return true; return !res.issues[t.id]; }
+function v43Skip(id,inc){ V43.skip[id]=!inc?true:false; v43Render(true); }
+function v43Step2(){
+  var today=ymdOf(nowWall()), res=v43Check(), ids=Object.keys(V43.sel), ts=ids.map(tdTask).filter(Boolean), inN=ts.filter(function(t){return v43IsIn(t,res);}).length;
+  var ready=V43.from&&V43.to&&V43.from>=today&&inN>=2;
+  var we=v43Weekend(0), we2=v43Weekend(1);
+  var rows=ts.map(function(t){ var is=res.issues[t.id]||[], inc=v43IsIn(t,res);
+    return '<label class="v43-row'+(inc?' on':'')+(is.length?' warn':'')+'"><input type="checkbox" '+(inc?'checked ':'')+'onchange="v43Skip(\''+t.id+'\',this.checked)"><span class="v43-rt">'+esc(t.shortTitle||t.title)+'<small>'+effW(t)+' · now '+esc(t.timeHorizon||'no date')+'</small>'+is.map(function(s){ return '<em>⚠ '+esc(s)+'</em>'; }).join('')+'</span></label>'; }).join('');
+  return '<div class="v43-card" role="dialog" aria-label="Pick days"><div class="v43-hd"><b>🧩 When should they be done?</b><button type="button" class="v43-x" onclick="v43Close()" aria-label="Close">✕</button></div>'
+   +'<div class="v43-body"><div class="v43-chips"><button type="button" class="'+(V43.from===we[0]&&V43.to===we[1]?'on':'')+'" onclick="v43Pick(\'we\')">This weekend</button><button type="button" class="'+(V43.from===we2[0]&&V43.to===we2[1]?'on':'')+'" onclick="v43Pick(\'we2\')">Next weekend</button></div>'
+   +'<div class="v43-dates"><label>From<input type="date" min="'+today+'" value="'+V43.from+'" onchange="v43Date(\'from\',this.value)"></label><label>To (same day for one day)<input type="date" min="'+(V43.from||today)+'" value="'+V43.to+'" onchange="v43Date(\'to\',this.value)"></label></div>'
+   +(V43.from&&V43.from<today?'<div class="v43-warn">That date has passed. Pick today or later.</div>':'')
+   +(V43.from&&V43.to?'<div class="v43-note">All tasks get the last day, '+v43Fmt(V43.to)+', as their date, with no time and no order. Chakra keeps their buckets and weights as they are.</div>':'')
+   +(res.cap?'<div class="v43-warn">⚠ '+esc(res.cap)+'</div>':'')
+   +'<div class="v43-gh"><b>Tasks to align</b><span>'+inN+' going</span></div>'+rows
+   +'<div class="v43-note sm">A task with its own earlier date, a booking ID or a set time starts unticked. Tick it only if it can really move.</div></div>'
+   +'<div class="v43-ft"><button type="button" class="v43-bk" onclick="v43Back()">‹ Back</button><button type="button" class="v43-go" '+(ready?'':'disabled ')+'onclick="v43Apply()">Align '+inN+' tasks</button></div></div>';
+}
+function v43Apply(){
+  var res=v43Check(), ts=Object.keys(V43.sel).map(tdTask).filter(Boolean).filter(function(t){ return v43IsIn(t,res); });
+  if(ts.length<2||!V43.from||!V43.to) return;
+  var code=v43NewCode(); if(!code){ toast('Could not make a free code. Try again.','warn',2600); return; }
+  var stamp=new Date().toISOString(), dt=_ddParse(V43.to), ty=horizonFromDate(dt), win=V43.from===V43.to?V43.from:V43.from+' to '+V43.to;
+  ts.forEach(function(t){
+    t.superTaskId=code; t.dueDate=V43.to; t.dueTime=null; t.dueDateAt=stamp; t.deadlineSetAt=stamp; t.noDateGiven=false;
+    t.timeHorizonType=ty; t.timeHorizon=horizonLabel(ty,dt); t.dateReason='Aligned with '+code+' for '+win+'.';
+    v37SetNote(t,'Super Task window',win); v37SetNote(t,'Super Task ID',code);
+  });
+  saveState(); try{ renderTab(state.activeTab); updateHeader(); }catch(e){}
+  V43.done={code:code,n:ts.length,from:V43.from,to:V43.to}; v43Render();
+}
+function v43DoneHtml(){ var d=V43.done; return '<div class="v43-card"><div class="v43-hd"><b>🧩 Aligned</b><button type="button" class="v43-x" onclick="v43Close()" aria-label="Close">✕</button></div><div class="v43-body"><div class="v43-big"><span class="v43-badge big">'+d.code+'</span></div><div class="v43-note c">'+d.n+' tasks are together for '+(d.from===d.to?v43Fmt(d.from):v43Fmt(d.from)+' to '+v43Fmt(d.to))+'. Close them one by one as you finish.</div></div><div class="v43-ft"><button type="button" class="v43-bk" onclick="v43Close()">Done</button><button type="button" class="v43-go" onclick="v43Tree(\''+d.code+'\')">Open the tree</button></div></div>'; }
+
+// ── badge on cards and pop-ups ──
+function v43BadgeHtml(t,cls){ var c=v43Code(t); return c?'<span class="v43-badge'+(cls?' '+cls:'')+'" onclick="event.stopPropagation();v43Tree(\''+c+'\')" title="Super task '+c+'. Tap to see the group">🧩 '+c+'</span>':''; }
+var _rc43=renderCard;
+renderCard=function(t){ var h=_rc43(t), b=v43BadgeHtml(t); if(b) h=h.replace('<div class="imeta">','<div class="imeta">'+b); return h; };
+var _rr43=remRowHtml;
+remRowHtml=function(t,e,n){ var h=_rr43(t,e,n), b=v43BadgeHtml(t); if(b) h=h.replace('<div class="rem-title">','<div class="rem-title">'+b+' '); return h; };
+var _dr43=deckRender;
+deckRender=function(){ _dr43(); try{ var t=deckById(DECK.queue[0]), el=document.querySelector('#deckOv .dk-title'), b=t&&v43BadgeHtml(t); if(el&&b&&!el.querySelector('.v43-badge')) el.insertAdjacentHTML('afterbegin',b+' '); }catch(e){} };
+var _otd43=openTaskDetail;
+openTaskDetail=function(id){
+  _otd43(id);
+  try{
+    var t=tdTask(id), box=document.getElementById('taskDetailBox'), c=v43Code(t); if(!box||!c) return; var old=box.querySelector('.v43-det'); if(old) old.remove();
+    var ms=v43Members(c), nd=ms.filter(function(x){return x.completed;}).length, w=v43Window(c);
+    var d=document.createElement('div'); d.className='td-sch v43-det';
+    d.innerHTML='<h4>🧩 Super task</h4><div><span class="v43-badge big">'+c+'</span> <span class="v43-dn">'+nd+' of '+ms.length+' done'+(w?' · '+(w.from===w.to?v43Fmt(w.from):v43Fmt(w.from)+' to '+v43Fmt(w.to)):'')+'</span></div><div class="row"><button type="button" onclick="closeTaskDetail();v43Tree(\''+c+'\')">See the group</button><button type="button" onclick="v43Leave(\''+id+'\')">Take this task out</button></div>';
+    var cf=box.querySelector('.v40-cf'), codes=box.querySelector('.v37-codes'); if(cf) cf.parentNode.insertBefore(d,cf); else if(codes) codes.parentNode.insertBefore(d,codes); else box.insertBefore(d,box.firstChild?box.firstChild.nextSibling:null);
+  }catch(e){}
+};
+function v43Leave(id){ var t=tdTask(id); if(!t) return; var c=v43Code(t); t.superTaskId=null; v43SetNoteOrDrop(t,'Super Task ID',''); v43SetNoteOrDrop(t,'Super Task window',''); saveState(); try{ renderTab(state.activeTab); }catch(e){} openTaskDetail(id); toast('Taken out of '+c,'ok',1800); }
+function v43SetNoteOrDrop(t,l,v){ t.details=String(t.details||'').replace(new RegExp('^'+l+':.*\\n?','m'),'').trim(); }
+
+// ── hierarchy: all super task IDs, a coloured tree, descriptions on tap ──
+function v43Desc(t){ return String(t.details||'').replace(/^(Booking ID|Super ID|Task ID|Super Task ID|Super Task window):.*$/gm,'').replace(/\n{2,}/g,'\n').trim(); }
+function v43Tree(code){ V43.openG=code||null; V43.openT=null; V43.done=null; v43Ov(); v43TreeRender(); }
+function v43TG(c){ V43.openG=(V43.openG===c)?null:c; V43.openT=null; v43TreeRender(); }
+function v43TT(id){ V43.openT=(V43.openT===id)?null:id; v43TreeRender(); }
+function v43TreeRender(){
+  var o=v43Ov(), codes=v43AllCodes(), info=codes.map(function(c){ var ms=v43Members(c), nd=ms.filter(function(x){return x.completed;}).length; return {c:c,ms:ms,nd:nd,fin:nd===ms.length,w:v43Window(c)}; });
+  info.sort(function(a,b){ return (a.fin-b.fin)||String(a.w&&a.w.to||'9').localeCompare(String(b.w&&b.w.to||'9')); });
+  var h='<div class="v43-card" role="dialog" aria-label="Super tasks"><div class="v43-hd"><b>🧩 Super tasks</b><button type="button" class="v43-x" onclick="v43Close()" aria-label="Close">✕</button></div><div class="v43-body">';
+  if(!info.length) h+='<div class="v43-note">No super tasks yet. Tap Align tasks on the Today page to make one.</div>';
+  info.forEach(function(g){
+    var open=V43.openG===g.c, pct=g.ms.length?Math.round(100*g.nd/g.ms.length):0;
+    h+='<div class="v43-g'+(g.fin?' fin':'')+'"><div class="v43-gt" onclick="v43TG(\''+g.c+'\')"><span class="v43-badge">'+g.c+'</span><span class="v43-gm">'+g.nd+' of '+g.ms.length+' done'+(g.w?' · '+(g.w.from===g.w.to?v43Fmt(g.w.from):v43Fmt(g.w.from)+' to '+v43Fmt(g.w.to)):'')+'</span><span class="v43-ar">'+(open?'▾':'▸')+'</span></div><div class="v43-pb"><i style="width:'+pct+'%"></i></div>';
+    if(open){ h+='<div class="v43-tree">'; g.ms.forEach(function(t,i){ var last=i===g.ms.length-1, bc=V43_BCOL[t.bucket]||'#C9A84C', ot=V43.openT===t.id, d=v43Desc(t);
+      h+='<div class="v43-n"><span class="v43-br" style="border-color:'+bc+'">'+(last?'└':'├')+'</span><div class="v43-nb" style="border-left-color:'+bc+'"><div class="v43-nt'+(t.completed?' dn':'')+'" onclick="v43TT(\''+t.id+'\')"><span>'+(t.completed?'☑':'☐')+'</span> '+esc(t.shortTitle||t.title)+'<small style="color:'+bc+'">'+esc(t.bucket||'')+' · '+effW(t)+'</small></div>'
+        +(ot?'<div class="v43-d">'+(d?esc(d).replace(/\n/g,'<br>'):'<i>No notes on this task.</i>')+'<div><button type="button" onclick="v43Close();openTaskDetail(\''+t.id+'\')">Open task</button></div></div>':'')+'</div></div>'; });
+      h+='</div>'; }
+    h+='</div>'; });
+  h+='</div><div class="v43-ft"><button type="button" class="v43-bk" onclick="v43Close()">Close</button><button type="button" class="v43-go" onclick="v43Open()">＋ Align tasks</button></div></div>';
+  o.innerHTML=h;
+}
+
+// ── Today page: buttons and a quiet line when a window is on ──
+function v43Today(){
+  var p=document.getElementById('pane-today'); if(!p||p.querySelector('.v43-wrap')) return;
+  var anchor=p.querySelector('.saarthi-btn')||p.querySelector('.bat-add-btn'); if(!anchor) return;
+  var today=ymdOf(nowWall()), codes=v43AllCodes(), n=codes.length;
+  var live=codes.filter(function(c){ var w=v43Window(c), ms=v43Members(c).filter(function(t){return !t.completed;}); return w&&ms.length&&w.from<=today&&today<=w.to; });
+  var d=document.createElement('div'); d.className='v43-wrap';
+  d.innerHTML='<button type="button" class="v43-btn" onclick="v43Open()">🧩 Align tasks</button>'+(n?'<button type="button" class="v43-btn alt" onclick="v43Tree()">Super tasks · '+n+'</button>':'')
+    +live.map(function(c){ var o=v43Members(c).filter(function(t){return !t.completed;}).length; return '<div class="v43-live" onclick="v43Tree(\''+c+'\')"><span class="v43-badge">'+c+'</span> is in its days now · '+o+' open</div>'; }).join('');
+  anchor.insertAdjacentElement('afterend',d);
+}
+var _rt43=renderTab;
+renderTab=function(id){ var r=_rt43.apply(this,arguments); try{ if(id==='today') v43Today(); }catch(e){} return r; };
+(function(){ window.addEventListener('load',function(){ setTimeout(function(){ try{ document.title='Karma Kshetra™ — DK · Chakra V43'; document.querySelectorAll('.app-ver').forEach(function(e){ e.textContent='V43'; }); }catch(e){} },6500); }); })();
 </script>
 
 <!-- KRISHNA MODE BADGE -->
