@@ -94,6 +94,12 @@ async def create_task(
         date_reason=body.date_reason,
         source_url=body.source_url,
         task_code=body.task_code,
+        contact_name=body.contact_name,
+        contact_card=body.contact_card,
+        contact_card_for=body.contact_card_for,
+        contact_state=body.contact_state,
+        pin=body.pin,
+        pin_ask=body.pin_ask,
     )
     db.add(task)
     await db.commit()
@@ -232,6 +238,12 @@ async def bulk_import(
                 date_reason=raw.get("date_reason") or raw.get("dateReason"),
                 source_url=raw.get("source_url") or raw.get("sourceUrl"),
                 task_code=(str(raw.get("task_code") or raw.get("taskCode")) if (raw.get("task_code") or raw.get("taskCode")) else None),
+                contact_name=raw.get("contact_name") or raw.get("contactName"),
+                contact_card=raw.get("contact_card") or raw.get("contactCard"),
+                contact_card_for=raw.get("contact_card_for") or raw.get("contactCardFor"),
+                contact_state=raw.get("contact_state") or raw.get("contactState"),
+                pin=raw.get("pin"),
+                pin_ask=raw.get("pin_ask") or raw.get("pinAsk"),
             )
             db.add(t)
             added += 1

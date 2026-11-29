@@ -48,6 +48,12 @@ class TaskCreate(BaseModel):
     date_reason: Optional[str] = None
     source_url: Optional[str] = None
     task_code: Optional[str] = None
+    contact_name: Optional[str] = None
+    contact_card: Optional[Any] = None
+    contact_card_for: Optional[str] = None
+    contact_state: Optional[str] = None
+    pin: Optional[Any] = None
+    pin_ask: Optional[str] = None
 
 
 class TaskUpdate(BaseModel):
@@ -94,6 +100,12 @@ class TaskUpdate(BaseModel):
     date_reason: Optional[str] = None
     source_url: Optional[str] = None
     task_code: Optional[str] = None
+    contact_name: Optional[str] = None
+    contact_card: Optional[Any] = None
+    contact_card_for: Optional[str] = None
+    contact_state: Optional[str] = None
+    pin: Optional[Any] = None
+    pin_ask: Optional[str] = None
 
 
 class TaskOut(BaseModel):
@@ -143,6 +155,12 @@ class TaskOut(BaseModel):
     date_reason: Optional[str] = None
     source_url: Optional[str] = None
     task_code: Optional[str] = None
+    contact_name: Optional[str] = None
+    contact_card: Optional[Any] = None
+    contact_card_for: Optional[str] = None
+    contact_state: Optional[str] = None
+    pin: Optional[Any] = None
+    pin_ask: Optional[str] = None
 
     class Config:
         from_attributes = True

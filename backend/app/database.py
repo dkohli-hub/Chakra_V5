@@ -26,6 +26,13 @@ _V38_COLUMNS = [
     "ALTER TABLE tasks ADD COLUMN IF NOT EXISTS date_reason TEXT",
     "ALTER TABLE tasks ADD COLUMN IF NOT EXISTS source_url TEXT",
     "ALTER TABLE tasks ADD COLUMN IF NOT EXISTS task_code TEXT",
+    # V41: the person a task is about (+ their looked-up Google contact card) and its location pin
+    "ALTER TABLE tasks ADD COLUMN IF NOT EXISTS contact_name TEXT",
+    "ALTER TABLE tasks ADD COLUMN IF NOT EXISTS contact_card JSON",
+    "ALTER TABLE tasks ADD COLUMN IF NOT EXISTS contact_card_for TEXT",
+    "ALTER TABLE tasks ADD COLUMN IF NOT EXISTS contact_state TEXT",
+    "ALTER TABLE tasks ADD COLUMN IF NOT EXISTS pin JSON",
+    "ALTER TABLE tasks ADD COLUMN IF NOT EXISTS pin_ask TEXT",
 ]
 
 

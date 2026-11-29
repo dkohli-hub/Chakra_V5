@@ -1029,6 +1029,50 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;width:
 #fabOverlay{align-items:center;}
 #fabOverlay .fab-panel{border-radius:20px;margin-bottom:14vh;padding-bottom:22px;max-height:70vh;overflow-y:auto;}
 </style>
+<style id="v40css">
+/* v40: pop-up switch moved right, clear of the battery */
+.v37-pm-t{left:calc(50% + 86px)!important;}
+/* Initiate another task */
+.v40-pill{display:block;text-align:center;margin:0 0 10px;padding:10px 14px;border-radius:999px;border:1px solid #C9A84C;color:#C9A84C;background:rgba(201,168,76,.10);font-size:13px;font-weight:700;letter-spacing:.03em;cursor:pointer;}
+.v40-deckpill{margin:8px 0 0;width:100%;box-sizing:border-box;}
+/* Contact */
+.v40-in{width:100%;box-sizing:border-box;padding:9px 10px;margin:6px 0;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:14px;}
+.v40-cf{margin:0 0 12px;}
+.v40-cfs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;color:var(--text-dim);margin-top:4px;}
+.v40-chip{margin:2px 0 6px;font-size:13px;color:var(--text);}
+.v40-nm{border-bottom:1.5px dotted #C9A84C;color:var(--text);cursor:pointer;padding-bottom:1px;font-weight:600;}
+.v40-nm.plain{border-bottom:0;cursor:default;font-weight:500;}
+.v40-a{color:#7ab3d4;text-decoration:underline;cursor:pointer;}
+.v40-ov{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:10050;display:none;align-items:flex-end;justify-content:center;}
+.v40-ov.open{display:flex;}
+.v40-box{width:100%;max-width:520px;max-height:90vh;overflow:auto;background:var(--surface2,#17211b);color:var(--text);border-radius:18px 18px 0 0;padding:16px 16px 26px;box-sizing:border-box;border:1px solid var(--border);}
+.v40-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:15px;}
+.v40-x{cursor:pointer;padding:4px 8px;color:var(--text-dim);}
+.v40-who{display:flex;align-items:center;gap:12px;margin:4px 0 12px;}
+.v40-av{width:54px;height:54px;border-radius:50%;background:#1A6B5A;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;overflow:hidden;font-size:18px;flex:none;}
+.v40-av img{width:100%;height:100%;object-fit:cover;}
+.v40-nmx{font-size:19px;font-weight:700;}
+.v40-fact{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:13px;}
+.v40-fact span{color:var(--text-dim);flex:none;}
+.v40-fact b{font-weight:600;text-align:right;word-break:break-word;}
+.v40-fact select{max-width:200px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:6px;padding:3px;}
+.v40-ta{width:100%;box-sizing:border-box;padding:8px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:14px;}
+.v40-inc{display:flex;align-items:center;gap:8px;margin:6px 0 10px;font-size:13px;color:var(--text-dim);}
+.v40-acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;}
+.v40-b{padding:12px 8px;border-radius:12px;border:1px solid #3d4f43;background:var(--surface3,#26332b);color:var(--text);font-size:14px;font-weight:700;cursor:pointer;}
+.v40-b.wa{border-color:#25D366;}
+.v40-b:disabled{opacity:.35;cursor:default;}
+.v40-note{font-size:12px;color:var(--text-dim);margin:10px 0;line-height:1.45;}
+.v40-row2{padding:10px 8px;border-bottom:1px solid var(--border);cursor:pointer;display:flex;justify-content:space-between;gap:8px;}
+.v40-row2 small{color:var(--text-dim);}
+</style>
+<style id="v41css">
+.v41-addr{margin:6px 0;padding:8px 10px;border-radius:8px;border:1px solid var(--border);background:var(--surface);font-size:13px;line-height:1.4;word-break:break-word;}
+.v41-task{margin:8px 0;font-size:16px;font-weight:700;color:#C9A84C;line-height:1.35;}
+.v41-pin{margin:0 0 12px;}
+.v41-ov{z-index:10060;align-items:center;}
+.v41-ov .v41-box{border-radius:18px;margin:0 14px;}
+</style>
 </head>
 <body>
 <div class="login-overlay" id="loginOverlay">
@@ -6977,6 +7021,415 @@ function v38Grow(el){ el.style.height='auto'; el.style.height=Math.min(el.scroll
 var _rtShow38=rtShow;
 rtShow=function(){ _rtShow38(); try{ var p=document.getElementById('rtPlan'); if(p){ var t=document.getElementById('rtText'); if(t) t.style.height='90px'; p.scrollIntoView({block:'nearest'}); } }catch(e){} };
 
+
+// ═══════════ v40 LAYER — Build 1 (DK, 28 Nov 2026) ═══════════
+// 1 Home always returns to Today · 2 "Initiate another task" pill · 3 Contact field + dotted name + contact card
+// 4 Scheduled-run outcome task (success, failure, or no answer) · 5 version stamp
+// The CONTACT CARD MODULE (section 3) is written to be lifted into Sarathi: it needs only
+//   a Google access token (v40Tok), a task store (tdTask / saveState), esc(), and the message helpers (v40MsgOf).
+
+// ── 1. Home → always Today ──
+var _goHome40=goHome;
+goHome=function(){ try{ if(currentUser) switchTab('today'); }catch(e){} _goHome40(); };
+var _enter40=enterChakra;
+enterChakra=function(){ _enter40(); try{ if(currentUser) switchTab('today'); }catch(e){} };
+
+// ── 2. "Initiate another task" pill: opens Quick Gather ──
+function v40NewTask(){
+  try{ closeTaskDetail(); }catch(e){}
+  try{ closeDhairyaMenu(); }catch(e){}
+  try{ var w=document.getElementById('waOv'); if(w) w.classList.remove('open'); }catch(e){}
+  try{ v40Close(); }catch(e){}
+  try{ if(typeof DECK!=='undefined' && DECK.open) deckClose(); }catch(e){}
+  try{ var r=document.getElementById('remOv'); if(r && typeof remIsOpen==='function' && remIsOpen() && typeof remClose==='function') remClose(); }catch(e){}
+  openFabOverlay();
+}
+function v40PillHtml(){ return '<div class="v40-pill" role="button" onclick="v40NewTask()">＋ Initiate another task</div>'; }
+var _otd40=openTaskDetail;
+openTaskDetail=function(id){
+  _otd40(id);
+  try{
+    var t=tdTask(id); if(!t) return; var box=document.getElementById('taskDetailBox'); if(!box) return;
+    var hdr=box.querySelector('.fab-panel-hdr'); var ttl=hdr&&hdr.nextElementSibling; if(!ttl) return;
+    var tmp=document.createElement('div');
+    tmp.innerHTML=v40PillHtml()+v40ContactFieldHtml(t);
+    var after=ttl.nextSibling; while(tmp.firstChild) box.insertBefore(tmp.firstChild,after);
+  }catch(e){}
+};
+var _odm40=openDhairyaMenu;
+openDhairyaMenu=function(e,id){
+  _odm40(e,id);
+  try{ var b=document.getElementById('dhairyaBox'); if(b){ var d=document.createElement('div'); d.innerHTML=v40PillHtml(); b.appendChild(d.firstChild); } }catch(x){}
+};
+var _dr40=deckRender;
+deckRender=function(){
+  _dr40();
+  try{ var bt=document.querySelector('#deckOv .dk-btns'); if(bt && !bt.querySelector('.v40-pill')){ var d=document.createElement('div'); d.innerHTML=v40PillHtml(); var p=d.firstChild; p.classList.add('v40-deckpill'); bt.appendChild(p); } }catch(e){}
+};
+
+// ── 3. CONTACT CARD MODULE ──
+function v40Tok(){ return (typeof _googleAccessToken!=='undefined')?_googleAccessToken:null; }
+function v40MsgOf(t){ return (typeof v37MsgOf==='function')?v37MsgOf(t):(t.waMsg||t.title||''); }
+function v40Digits(n){ return (typeof v37Digits==='function')?v37Digits(n):String(n||'').replace(/\D/g,''); }
+var V40_WARM=false;
+function v40Person(p){
+  var n=(p.names&&p.names[0])||{}, name=n.displayName||((n.givenName||'')+' '+(n.familyName||'')).trim();
+  var bd=(p.birthdays||[]).filter(function(x){return x.date&&x.date.month&&x.date.day;})[0];
+  var an=(p.events||[]).filter(function(e){return e.date&&e.date.month&&e.date.day&&/anniversar/i.test(e.type||e.formattedType||'');})[0];
+  var ad=(p.addresses&&p.addresses[0])||null;
+  return {rn:p.resourceName||'',name:name,
+    phones:(p.phoneNumbers||[]).map(function(z){ return {label:String(z.type||z.formattedType||'').toLowerCase(),value:z.value}; }).filter(function(z){return z.value;}),
+    emails:(p.emailAddresses||[]).map(function(z){return z.value;}).filter(Boolean),
+    address:ad?(ad.formattedValue||[ad.streetAddress,ad.city,ad.region,ad.postalCode].filter(Boolean).join(', ')):'',
+    birthday:bd?{m:bd.date.month,d:bd.date.day,y:bd.date.year||null}:null,
+    anniversary:an?{m:an.date.month,d:an.date.day,y:an.date.year||null}:null,
+    photo:(p.photos&&p.photos[0]&&!p.photos[0].default)?p.photos[0].url:''};
+}
+function v40Search(q,cb){
+  var tok=v40Tok(); if(!tok){ cb(null,'nologin'); return; }
+  var mask='names,phoneNumbers,emailAddresses,addresses,birthdays,events,photos';
+  function go(){
+    fetch('https://people.googleapis.com/v1/people:searchContacts?query='+encodeURIComponent(q)+'&readMask='+mask+'&pageSize=10',{headers:{Authorization:'Bearer '+tok}})
+      .then(function(r){ if(!r.ok) throw new Error('http '+r.status); return r.json(); })
+      .then(function(j){ cb((j.results||[]).map(function(x){ return v40Person(x.person||{}); }),null); })
+      .catch(function(e){ cb(null,String(e&&e.message||'error')); });
+  }
+  if(!V40_WARM){ V40_WARM=true; fetch('https://people.googleapis.com/v1/people:searchContacts?query=&readMask=names&pageSize=1',{headers:{Authorization:'Bearer '+tok}}).then(function(){ setTimeout(go,700); }).catch(go); }
+  else go();
+}
+function v40Lookup(id,force){
+  var t=tdTask(id); if(!t||!t.contactName||t.contactBusy) return;
+  if(!force && t.contactCard && t.contactCardFor===t.contactName) return;
+  if(!v40Tok()){ t.contactState='nologin'; return; }
+  t.contactBusy=true; t.contactState='looking';
+  v40Search(t.contactName,function(list,err){
+    t.contactBusy=false;
+    if(err){ t.contactState=(err==='nologin')?'nologin':'error'; saveState(); return; }
+    var want=t.contactName.toLowerCase().replace(/\s+/g,' ').trim();
+    var exact=list.filter(function(c){ return c.name.toLowerCase()===want; });
+    var pick=list.length===1?list[0]:(exact.length===1?exact[0]:null);
+    if(pick){ t.contactCard=pick; t.contactCardFor=t.contactName; t.contactCands=null; t.contactState='ready'; }
+    else if(list.length>1){ t.contactCard=null; t.contactCands=list.slice(0,6); t.contactState='pick'; }
+    else { t.contactCard=null; t.contactCands=null; t.contactState='none'; }
+    saveState(); try{ renderTab(state.activeTab); }catch(e){}
+    try{ v41AfterLookup(t); }catch(e){}
+  });
+}
+function v40Sweep(){
+  try{ if(!v40Tok()) return; var n=0; state.tasks.forEach(function(t){ if(n<4 && t.contactName && !t.completed && !t.contactBusy && !(t.contactCard&&t.contactCardFor===t.contactName) && t.contactState!=='none' && t.contactState!=='pick'){ n++; v40Lookup(t.id); } }); }catch(e){}
+}
+function v40Pretty(d){
+  if(!d) return ''; var M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  return d.d+' '+M[d.m-1]+(d.y?' '+d.y:'');
+}
+function v40Chip(t){
+  if(!t||!t.contactName) return '';
+  var ready=t.contactCard&&t.contactCardFor===t.contactName;
+  return '<div class="v40-chip">👤 '+(ready||t.contactState==='pick'||t.contactState==='none'?'<span class="v40-nm" role="button" onclick="event.stopPropagation();v40Open(\''+t.id+'\')">'+esc(t.contactName)+'</span>':'<span class="v40-nm plain">'+esc(t.contactName)+'</span>')+'</div>';
+}
+var _waCards40=waCards;
+waCards=function(t){ return _waCards40(t)+v40Chip(t); };
+function v40ContactFieldHtml(t){
+  var st=t.contactState, msg='';
+  if(t.contactName){ msg=(t.contactCard&&t.contactCardFor===t.contactName)?'Found in your contacts. Tap the name to open the card.':st==='looking'?'Looking in your contacts…':st==='pick'?'More than one match. Tap the name to choose.':st==='none'?'Not found in Google contacts (dh.kohli@gmail.com).':st==='nologin'?'Google is not connected yet. Connect on the Home page.':st==='error'?'Could not read contacts just now. Tap Look up again.':'Saved. Chakra looks it up in the background.'; }
+  return '<div class="v40-cf"><div class="tag-lbl">Contact (a name in your Google contacts)</div>'
+    +'<input class="v40-in" id="v40TdContact" placeholder="For example Sonia" value="'+esc(t.contactName||'')+'" onchange="v40SetContact(\''+t.id+'\',this.value)">'
+    +(t.contactName?'<div class="v40-cfs">'+v40Chip(t)+'<span>'+esc(msg)+'</span>'+(st==='none'||st==='error'||st==='nologin'?' <a class="v40-a" onclick="v40Retry(\''+t.id+'\')">Look up again</a>':'')+'</div>':'')+'</div>';
+}
+function v40SetContact(id,v){
+  var t=tdTask(id); if(!t) return; v=String(v||'').replace(/\s+/g,' ').trim();
+  if(v===(t.contactName||'')) return;
+  t.contactName=v||null; t.contactCard=null; t.contactCardFor=null; t.contactCands=null; t.contactState=v?'looking':null;
+  saveState(); if(v) setTimeout(function(){ v40Lookup(id,true); },1200);
+  try{ renderTab(state.activeTab); }catch(e){}
+}
+function v40Retry(id){
+  var t=tdTask(id); if(!t) return; t.contactState=null;
+  if(!v40Tok() && typeof v39Ask==='function'){ try{ v39Ask(true,function(ok){ if(ok) v40Lookup(id,true); else toast('Google sign-in did not finish','warn',2600); }); return; }catch(e){} }
+  v40Lookup(id,true);
+}
+// Gather tab + Quick Gather: the Contact box, applied to what is saved
+var V40ARM=null;
+function v40ArmFrom(){
+  var v='';['v40GContact','v40FContact'].forEach(function(i){ var el=document.getElementById(i); if(el && !v) v=String(el.value||'').replace(/\s+/g,' ').trim(); });
+  V40ARM=v?{name:v,at:Date.now(),first:0}:null;
+}
+function v40ClearInputs(){ ['v40GContact','v40FContact'].forEach(function(i){ var el=document.getElementById(i); if(el) el.value=''; }); }
+var _gs40=gatherSave; gatherSave=function(){ v40ArmFrom(); return _gs40.apply(this,arguments); };
+var _sq40=saveFabQuick; saveFabQuick=function(){ v40ArmFrom(); return _sq40.apply(this,arguments); };
+var _ct40=commitTasks;
+commitTasks=function(){
+  var before=state.tasks.length, r=_ct40.apply(this,arguments);
+  try{
+    var a=V40ARM;
+    if(a){
+      var now=Date.now(); if(now-a.at>20000 || (a.first && now-a.first>4000)){ V40ARM=null; }
+      else {
+        var added=state.tasks.slice(before);
+        if(added.length){ a.first=a.first||now; added.forEach(function(t){ t.contactName=a.name; t.contactState='looking'; setTimeout(function(){ v40Lookup(t.id,true); },2500); }); saveState(); v40ClearInputs(); }
+      }
+    }
+  }catch(e){}
+  return r;
+};
+var _rg40=renderGather;
+renderGather=function(){
+  _rg40();
+  try{ var ta=document.getElementById('gatherText'); if(ta && !document.getElementById('v40GContact')){ var i=document.createElement('input'); i.id='v40GContact'; i.className='v40-in'; i.placeholder='Contact (optional): a name in your Google contacts'; ta.parentNode.insertBefore(i,ta.nextSibling); } }catch(e){}
+};
+document.addEventListener('DOMContentLoaded',function(){
+  try{ var ta=document.getElementById('fabPanelText'); if(ta && !document.getElementById('v40FContact')){ var i=document.createElement('input'); i.id='v40FContact'; i.className='v40-in'; i.placeholder='Contact (optional): a name in your Google contacts'; ta.parentNode.insertBefore(i,ta.nextSibling); } }catch(e){}
+});
+
+// The contact card
+var V40={id:null,pi:0};
+function v40Ov(){ var o=document.getElementById('v40Ov'); if(o) return o; o=document.createElement('div'); o.id='v40Ov'; o.className='v40-ov'; o.onclick=function(e){ if(e.target===o) v40Close(); }; document.body.appendChild(o); return o; }
+function v40Close(){ var o=document.getElementById('v40Ov'); if(o) o.classList.remove('open'); }
+function v40Show(html){ var o=v40Ov(); o.innerHTML='<div class="v40-box">'+html+'</div>'; o.classList.add('open'); }
+function v40Open(id){
+  var t=tdTask(id); if(!t||!t.contactName) return; V40.id=id; V40.pi=0;
+  var hdr='<div class="v40-hd"><b>Contact</b><span class="v40-x" onclick="v40Close()">✕</span></div>';
+  if(t.contactCard&&t.contactCardFor===t.contactName){ v40Card(t); return; }
+  if(t.contactState==='pick'&&t.contactCands){
+    v40Show(hdr+'<div class="v40-note">More than one “'+esc(t.contactName)+'”. Choose the right one.</div>'+t.contactCands.map(function(c,i){
+      var mob=(c.phones[0]||{}).value||'No number'; return '<div class="v40-row2" onclick="v40Choose(\''+id+'\','+i+')"><b>'+esc(c.name||'(no name)')+'</b><small>'+esc(mob)+'</small></div>'; }).join(''));
+    return;
+  }
+  var why=t.contactState==='none'?'“'+esc(t.contactName)+'” was not found in Google contacts (dh.kohli@gmail.com). Check the spelling in the task’s Contact box.':t.contactState==='nologin'?'Google is not connected yet. Connect on the Home page, then try again.':'Chakra has not finished looking this name up.';
+  v40Show(hdr+'<div class="v40-note">'+why+'</div><div class="v40-acts"><button class="v40-b" onclick="v40Close();v40Retry(\''+id+'\')">Look up again</button></div>');
+}
+function v40Choose(id,i){ var t=tdTask(id); if(!t||!t.contactCands||!t.contactCands[i]) return; t.contactCard=t.contactCands[i]; t.contactCardFor=t.contactName; t.contactCands=null; t.contactState='ready'; saveState(); try{ renderTab(state.activeTab); }catch(e){} v40Card(t); try{ v41AfterLookup(t); }catch(e){} }
+function v40Card(t){
+  var c=t.contactCard, ini=(c.name||'?').split(/\s+/).map(function(w){return w.charAt(0);}).slice(0,2).join('').toUpperCase();
+  var ph=c.phones||[], pi=Math.min(V40.pi,Math.max(0,ph.length-1));
+  var rows='';
+  rows+='<div class="v40-fact"><span>🎂 Birthday</span><b>'+(c.birthday?esc(v40Pretty(c.birthday)):'Not on file')+'</b></div>';
+  rows+='<div class="v40-fact"><span>💍 Anniversary</span><b>'+(c.anniversary?esc(v40Pretty(c.anniversary)):'Not on file')+'</b></div>';
+  rows+='<div class="v40-fact"><span>✉ Email</span><b>'+(c.emails&&c.emails[0]?esc(c.emails[0]):'Not on file')+'</b></div>';
+  rows+='<div class="v40-fact"><span>📞 Phone</span><b>'+(ph.length?(ph.length>1?'<select id="v40Ph" onchange="V40.pi=this.selectedIndex">'+ph.map(function(p,i){return '<option'+(i===pi?' selected':'')+'>'+esc(p.value+(p.label?' ('+p.label+')':''))+'</option>';}).join('')+'</select>':esc(ph[0].value+(ph[0].label?' ('+ph[0].label+')':''))):'Not on file')+'</b></div>';
+  if(c.address) rows+='<div class="v40-fact"><span>📍 Address</span><b>'+esc(c.address)+'</b></div>';
+  var hasP=ph.length>0, hasE=c.emails&&c.emails.length>0;
+  v40Show('<div class="v40-hd"><b>Contact</b><span class="v40-x" onclick="v40Close()">✕</span></div>'
+    +'<div class="v40-who"><div class="v40-av">'+(c.photo?'<img src="'+esc(c.photo)+'" alt="">':esc(ini))+'</div><div class="v40-nmx">'+esc(c.name||t.contactName)+'</div></div>'
+    +rows
+    +'<div class="tag-lbl" style="margin-top:12px">Message (edit it, or send without it)</div>'
+    +'<textarea id="v40Msg" class="v40-ta" rows="4" onchange="v40SaveMsg(\''+t.id+'\')">'+esc(v40MsgOf(t))+'</textarea>'
+    +'<label class="v40-inc"><input type="checkbox" id="v40Inc" checked> Include this message</label>'
+    +'<div class="v40-acts">'
+    +'<button class="v40-b" '+(hasP?'':'disabled ')+'onclick="v40Go(\''+t.id+'\',\'sms\')">💬 iMessage</button>'
+    +'<button class="v40-b wa" '+(hasP?'':'disabled ')+'onclick="v40Go(\''+t.id+'\',\'wa\')">🟢 WhatsApp</button>'
+    +'<button class="v40-b" '+(hasE?'':'disabled ')+'onclick="v40Go(\''+t.id+'\',\'mail\')">✉ Email</button>'
+    +'<button class="v40-b" '+(hasP?'':'disabled ')+'onclick="v40Go(\''+t.id+'\',\'call\')">📞 Call</button></div>'
+    +'<div class="v40-note">Each button opens that app with the text ready. You press Send.</div>');
+}
+function v40SaveMsg(id){ var t=tdTask(id), el=document.getElementById('v40Msg'); if(!t||!el) return; t.waMsg=el.value; if(t.schedule) t.schedule.waMsg=el.value; saveState(); }
+function v40Go(id,how){
+  var t=tdTask(id); if(!t||!t.contactCard) return; var c=t.contactCard;
+  var inc=document.getElementById('v40Inc'), ta=document.getElementById('v40Msg'), m=(inc&&inc.checked&&ta)?ta.value:'';
+  if(ta&&inc&&inc.checked) v40SaveMsg(id);
+  var p=(c.phones||[])[V40.pi]||(c.phones||[])[0], d=p?v40Digits(p.value):'';
+  var subj=String(t.title||'').replace(/\s*\[[A-Z0-9]{3}\]\s*$/,'');
+  if(how==='wa'){ if(!d){ toast('No phone number on this card','warn',2400); return; } window.open('https://wa.me/'+d+(m?'?text='+encodeURIComponent(m):''),'_blank'); }
+  else if(how==='sms'){ if(!d){ toast('No phone number on this card','warn',2400); return; } window.location.href='sms:+'+d+(m?'&body='+encodeURIComponent(m):''); }
+  else if(how==='call'){ if(!d){ toast('No phone number on this card','warn',2400); return; } window.location.href='tel:+'+d; }
+  else if(how==='mail'){ var e=(c.emails||[])[0]; if(!e){ toast('No email on this card','warn',2400); return; } window.location.href='mailto:'+encodeURIComponent(e)+'?subject='+encodeURIComponent(subj)+(m?'&body='+encodeURIComponent(m):''); }
+}
+
+// ── 4. Scheduled-run outcome task ──
+function v40Pad(n){ return (n<10?'0':'')+n; }
+function v40Plain(t){ return String(t.title||'').replace(/^(Scheduled|Re-run):\s*/,'').replace(/\s*\[[A-Z0-9]{3}\]\s*$/,'').trim(); }
+function v40MakeTask(title,details,parent,links){
+  var now=new Date().toISOString(), o=ctParts(new Date()), d=o.year+'-'+o.month+'-'+o.day, tm=o.hour+':'+o.minute, at=startOfDay(nowWall());
+  var rec={id:'task_'+Date.now()+'_oc'+Math.floor(Math.random()*1000),title:title,shortTitle:shortTitleFrom(title),bucket:'Karya',ch:3,weightage:'W1',durationMin:(typeof W_MIN!=='undefined'?W_MIN.W1:5),
+    timeHorizonType:horizonFromDate(at),timeHorizon:horizonLabel(horizonFromDate(at),at),dueDate:d,dueTime:tm,dueDateAt:now,deadlineSetAt:now,lifeArea:parent.lifeArea||'Personal/Family',category:parent.category||'Personal',multitask:false,dependsOn:null,
+    stateHistory:[{bucket:'Karya',timestamp:now}],transitionCount:0,originBucket:'Karya',completed:false,entryTimestamp:now,agingDays:0,num:state.tasks.length+1,
+    links:links||[],waMsg:'',details:details,parentId:parent.id,bucketReason:'Made by Chakra when your scheduled routine finished.',bucketBy:'chakra',bucketAt:Date.now()};
+  try{ rec.meta=v37MetaLocal(rec); }catch(e){}
+  state.tasks.push(rec); return rec;
+}
+function v40Outcomes(){
+  try{
+    if(!state.tasks||!state.tasks.length) return;
+    var made=0, fail=false, msg='';
+    state.tasks.slice().forEach(function(t){
+      var s=t.schedule; if(!s || /cancel/.test(s.status||'')) return;
+      s.outcomes=s.outcomes||{};
+      var st=s.status||'', what=v40Plain(t), when=s.at?ctStamp(new Date(s.at)):'';
+      if(/succeeded/.test(st) && !s.outcomes.ok){
+        s.outcomes.ok=Date.now();
+        var seen={}, links=[]; (t.links||[]).concat(urlsIn(t.details).filter(function(u){return !/wa\.me/.test(u);}).map(function(u){return {url:u,label:v37Label(u)};})).forEach(function(l){ if(l&&l.url&&!seen[l.url]){ seen[l.url]=1; links.push({label:links.length?l.label:'Open the document',url:l.url}); } });
+        var det='✓ Your scheduled routine ran successfully'+(s.lastRun?' at '+ctStamp(new Date(s.lastRun)):'')+'.\nWhat you scheduled: '+what+'\nPlanned for: '+when+'\n'+(links.length?'The document is ready to review. Tap the link above.':'The result is in the notes of the original task.')+'\nOriginal task: '+t.title;
+        v40MakeTask('Review the result: '+what,det,t,links); made++; msg='Your scheduled routine finished. The document is ready to review.';
+      } else if(/failed/.test(st) && !s.outcomes.fail){
+        s.outcomes.fail=Date.now(); fail=true;
+        var det2='✕ Your scheduled routine did not succeed'+(s.lastRun?' (run at '+ctStamp(new Date(s.lastRun))+')':'')+'.\nWhat you scheduled: '+what+'\nPlanned for: '+when+(s.failedStep?'\nFailed at step: '+s.failedStep:'')+(s.lastError?'\nReason: '+s.lastError:'')+'\nOpen the original task and tap Run it again, or reschedule.\nOriginal task: '+t.title;
+        v40MakeTask('Scheduled run failed: '+what,det2,t,[]); made++; msg='A scheduled routine failed. A task was added with the details.';
+      } else if(!/succeeded|failed|cancel/.test(st) && s.at && !s.outcomes.silent && !s.resultAt && /scheduled|running|sending/.test(st) && Date.now()>new Date(s.at).getTime()+20*60000){
+        s.outcomes.silent=Date.now(); fail=true;
+        var det3='✕ No result came back from the scheduler within 20 minutes of the planned time.\nWhat you scheduled: '+what+'\nPlanned for: '+when+'\nStatus now: '+st+'\nOpen the original task to check it, or tap Run it again.\nOriginal task: '+t.title;
+        v40MakeTask('Scheduled run: no result yet: '+what,det3,t,[]); made++; msg='A scheduled routine has not reported back. A task was added.';
+      }
+    });
+    if(made){
+      saveState(); try{ renderTab(state.activeTab); updateHeader(); }catch(e){}
+      try{ v37Banner(!fail,msg); }catch(e){ toast(msg,fail?'warn':'ok',4000); }
+      try{ SETTINGS.remLast=0; saveSettings(); }catch(e){}
+    }
+  }catch(e){}
+}
+var _sp40=schedPull;
+schedPull=function(){ _sp40.apply(this,arguments); setTimeout(v40Outcomes,3500); };
+setInterval(function(){ try{ v40Outcomes(); v40Sweep(); }catch(e){} },60000);
+document.addEventListener('visibilitychange',function(){ if(!document.hidden) setTimeout(function(){ v40Outcomes(); v40Sweep(); },1500); });
+
+// ── 5. Version stamp ──
+(function(){ window.addEventListener('load',function(){ setTimeout(function(){ try{ document.title='Karma Kshetra™ — DK · Chakra V40'; document.querySelectorAll('.app-ver').forEach(function(e){ e.textContent='V40'; }); }catch(e){} v40Sweep(); v40Outcomes(); },3500); }); })();
+
+
+// ═══════════ v41 LAYER — Build 2 (DK, 28 Nov 2026) ═══════════
+// A person on a task (the Contact box) → Chakra offers that person's address from Google contacts and asks:
+// "Is this where you will meet them?"  Yes → the task is linked to that place.  No → it stays an ordinary date-and-time task.
+// With the pin on and Chakra open on screen, arriving at the place pops up the task. Chakra must stay open: a web page cannot watch location in the background.
+var V41={inside:{},snooze:{},queue:[],busy:false,askSkip:{},cur:null};
+function v41Pin(t){ return t&&t.pin&&typeof t.pin.lat==='number'; }
+function v41Radius(){ var r=parseInt(SETTINGS.pinRadius,10); return (r>=50&&r<=1000)?r:150; }
+function v41Geocode(addr,cb){
+  var key=SETTINGS.mapsKey; if(!key){ cb(null,'nokey'); return; }
+  fetch('https://maps.googleapis.com/maps/api/geocode/json?address='+encodeURIComponent(addr)+'&key='+encodeURIComponent(key))
+    .then(function(r){ return r.json(); })
+    .then(function(j){ var r0=j.results&&j.results[0]; if(!r0||!r0.geometry){ cb(null,'notfound'); return; } cb({addr:r0.formatted_address||addr,lat:r0.geometry.location.lat,lng:r0.geometry.location.lng},null); })
+    .catch(function(){ cb(null,'error'); });
+}
+function v41Ov(){ var o=document.getElementById('v41Ov'); if(o) return o; o=document.createElement('div'); o.id='v41Ov'; o.className='v40-ov v41-ov'; o.onclick=function(e){ if(e.target===o) v41Close(); }; document.body.appendChild(o); return o; }
+function v41Close(){ var o=document.getElementById('v41Ov'); if(o) o.classList.remove('open'); V41.cur=null; }
+function v41Show(html,kind){ var o=v41Ov(); o.innerHTML='<div class="v40-box v41-box">'+html+'</div>'; o.classList.add('open'); V41.cur=kind||'ask'; }
+function v41Busy(){ try{ return remAnyModalOpen()||typingNow()||V41.cur; }catch(e){ return !!V41.cur; } }
+
+// ── the question ──
+function v41Ask(id){
+  var t=tdTask(id); if(!t||!t.contactCard||!t.contactCard.address) return;
+  var nm=t.contactCard.name||t.contactName;
+  v41Show('<div class="v40-hd"><b>📍 Place for this task</b><span class="v40-x" onclick="v41Later(\''+id+'\')">✕</span></div>'
+   +'<div class="v40-note" style="font-size:14px;color:var(--text)">Is this where you will meet <b>'+esc(nm)+'</b>?</div>'
+   +'<div class="v41-addr">'+esc(t.contactCard.address)+'</div>'
+   +'<div class="v40-note">Yes: Chakra links this task to the place, and pops it up when you arrive (Chakra open on screen). No: it stays a normal task for its date and time.</div>'
+   +'<div class="v40-acts"><button class="v40-b wa" onclick="v41Yes(\''+id+'\')">✓ Yes, this is the place</button><button class="v40-b" onclick="v41No(\''+id+'\')">✕ No</button></div>'
+   +'<div class="v40-acts" style="grid-template-columns:1fr"><button class="v40-b" onclick="v41Later(\''+id+'\')">Ask me later</button></div>','ask');
+}
+function v41Later(id){ V41.askSkip[id]=1; v41Close(); }
+function v41No(id){ var t=tdTask(id); if(!t) return; t.pinAsk='no'; t.pin=null; saveState(); v41Close(); toast('Kept as a normal task','ok',2200); try{ renderTab(state.activeTab); }catch(e){} }
+function v41Yes(id){
+  var t=tdTask(id); if(!t||!t.contactCard) return;
+  v41LinkAddr(id,t.contactCard.address,t.contactCard.name||t.contactName);
+}
+function v41LinkAddr(id,addr,label){
+  var t=tdTask(id); if(!t) return;
+  t.pinAsk='yes'; t.pin={addr:addr,label:label||'',lat:null,lng:null,at:Date.now()}; saveState();
+  v41Geocode(addr,function(g,err){
+    if(g){ t.pin.addr=g.addr; t.pin.lat=g.lat; t.pin.lng=g.lng; saveState(); try{ renderTab(state.activeTab); }catch(e){} v41AfterPin(id); }
+    else{
+      var m=err==='nokey'?'The address is saved. Add your Google Maps key in Utilities so Chakra can find it on the map.':err==='notfound'?'Google Maps could not find that address. Edit it in the task’s Place box.':'Could not reach Google Maps. Chakra will try again.';
+      v41Show('<div class="v40-hd"><b>📍 Place saved</b><span class="v40-x" onclick="v41Close()">✕</span></div><div class="v40-note">'+esc(m)+'</div>','info');
+    }
+  });
+}
+function v41AfterPin(id){
+  if(SETTINGS.gps){ v41Show('<div class="v40-hd"><b>📍 Linked</b><span class="v40-x" onclick="v41Close()">✕</span></div><div class="v40-note">Done. When you arrive here with Chakra open, this task pops up.</div><div class="v40-acts" style="grid-template-columns:1fr"><button class="v40-b" onclick="v41Close()">OK</button></div>','info'); return; }
+  v41Show('<div class="v40-hd"><b>📍 Linked</b><span class="v40-x" onclick="v41Close()">✕</span></div><div class="v40-note">Location is off, so Chakra cannot tell when you arrive. Turn it on now? Your phone will ask for permission, and Chakra has to stay open on screen.</div>'
+    +'<div class="v40-acts"><button class="v40-b wa" onclick="v41Close();rsGps(true)">Turn location on</button><button class="v40-b" onclick="v41Close()">Not now</button></div>','info');
+}
+// asked from the background lookup, or at start-up
+function v41AfterLookup(t){ if(t&&t.contactCard&&t.contactCard.address&&!t.pinAsk&&!t.completed) V41.askQ=1; }
+function v41Pump(){
+  try{
+    if(!state.tasks||!state.tasks.length||v41Busy()) return;
+    // arrival pop-ups first
+    if(V41.queue.length){ var id=V41.queue.shift(); v41ArriveShow(id); return; }
+    // retry places that were saved without map coordinates
+    state.tasks.forEach(function(t){ if(t.pin&&t.pin.lat===null&&t.pin.addr&&SETTINGS.mapsKey&&!t.pin.busy){ t.pin.busy=1; v41Geocode(t.pin.addr,function(g){ t.pin.busy=0; if(g){ t.pin.addr=g.addr; t.pin.lat=g.lat; t.pin.lng=g.lng; saveState(); } }); } });
+    // then the next question
+    for(var i=0;i<state.tasks.length;i++){ var t=state.tasks[i]; if(!t.completed&&t.contactCard&&t.contactCardFor===t.contactName&&t.contactCard.address&&!t.pinAsk&&!V41.askSkip[t.id]){ v41Ask(t.id); return; } }
+  }catch(e){}
+}
+setInterval(v41Pump,4000);
+
+// ── arriving ──
+function v41OnPos(){
+  try{
+    if(LOC.lat===null||LOC.lat===undefined) return;
+    if(LOC.acc && LOC.acc>150) return;
+    var r=v41Radius();
+    state.tasks.forEach(function(t){
+      if(!v41Pin(t)||t.completed||t.bucket==='Tyaga') return;
+      var d=locHav(LOC.lat,LOC.lng,t.pin.lat,t.pin.lng);
+      if(d<=r){ if(!V41.inside[t.id]){ V41.inside[t.id]=Date.now(); if(!(V41.snooze[t.id]>Date.now())) v41Arrive(t.id); } }
+      else if(d>r*2){ delete V41.inside[t.id]; }
+    });
+  }catch(e){}
+}
+var _lop41=locOnPos;
+locOnPos=function(pos){ _lop41(pos); v41OnPos(); };
+function v41Arrive(id){ if(V41.queue.indexOf(id)<0) V41.queue.push(id); }
+function v41ArriveShow(id){
+  var t=tdTask(id); if(!t||t.completed) return;
+  if(!popupsOn()){ toast('📍 You are at '+(t.pin.label||t.pin.addr)+': '+(t.shortTitle||t.title),'ok',6000); return; }
+  v41Show('<div class="v40-hd"><b>📍 You are here</b><span class="v40-x" onclick="v41Snooze(\''+id+'\',60)">✕</span></div>'
+   +'<div class="v40-note" style="font-size:14px;color:var(--text)">You are at <b>'+esc(t.pin.label||t.pin.addr)+'</b>.</div>'
+   +'<div class="v41-addr">'+esc(t.pin.addr||'')+'</div>'
+   +'<div class="v41-task">'+esc(t.title)+'</div>'
+   +(t.dueDate?'<div class="v40-note">'+esc(clockText(t))+'</div>':'')
+   +'<div class="v40-acts"><button class="v40-b wa" onclick="v41Done(\''+id+'\')">✓ Done</button><button class="v40-b" onclick="v41Snooze(\''+id+'\',30)">Later (30 min)</button></div>'
+   +'<div class="v40-acts"><button class="v40-b" onclick="v41Close();openTaskDetail(\''+id+'\')">Open task</button>'+(typeof v40NewTask==='function'?'<button class="v40-b" onclick="v40NewTask()">＋ Another task</button>':'<span></span>')+'</div>','arrive');
+}
+function v41Done(id){ v41Close(); try{ toggle(id); }catch(e){} }
+function v41Snooze(id,min){ V41.snooze[id]=Date.now()+min*60000; v41Close(); }
+
+// ── on the task screen ──
+function v41PinHtml(t){
+  var h='<div class="v41-pin"><div class="tag-lbl">Place (arrival alert)</div>';
+  if(t.pin){
+    h+='<div class="v41-addr">📍 '+esc(t.pin.label?t.pin.label+': ':'')+esc(t.pin.addr||'')+'</div>'
+      +'<div class="v40-cfs"><span>'+(v41Pin(t)?'Pinned. Alert within '+v41Radius()+' m, with Chakra open.':'Saved, not on the map yet.')+'</span>'+(!SETTINGS.gps?' <a class="v40-a" onclick="rsGps(true)">Turn location on</a>':'')+' <a class="v40-a" onclick="v41Remove(\''+t.id+'\')">Remove pin</a></div>';
+  } else {
+    if(t.contactCard&&t.contactCard.address) h+='<div class="v40-cfs"><a class="v40-a" onclick="v41Ask(\''+t.id+'\')">📍 Use '+esc(t.contactCard.name||t.contactName)+'’s address</a></div>';
+    h+='<div style="display:flex;gap:6px"><input class="v40-in" id="v41Addr" placeholder="Or type an address" style="margin:6px 0"><button type="button" class="v40-b" style="padding:6px 12px;margin:6px 0" onclick="v41Manual(\''+t.id+'\')">Link</button></div>';
+  }
+  return h+'</div>';
+}
+function v41Manual(id){ var el=document.getElementById('v41Addr'), a=el?el.value.trim():''; if(!a){ toast('Type an address first','warn',2200); return; } v41LinkAddr(id,a,''); }
+function v41Remove(id){ var t=tdTask(id); if(!t) return; t.pin=null; t.pinAsk='no'; delete V41.inside[id]; saveState(); try{ openTaskDetail(id); renderTab(state.activeTab); }catch(e){} toast('Pin removed','ok',2000); }
+var _otd41=openTaskDetail;
+openTaskDetail=function(id){
+  _otd41(id);
+  try{
+    var t=tdTask(id); if(!t) return; var box=document.getElementById('taskDetailBox'); if(!box) return;
+    var cf=box.querySelector('.v40-cf'), tmp=document.createElement('div'); tmp.innerHTML=v41PinHtml(t);
+    var ref=cf?cf.nextSibling:(box.querySelector('.fab-panel-hdr')||{}).nextSibling; while(tmp.firstChild) box.insertBefore(tmp.firstChild,ref);
+  }catch(e){}
+};
+var _wc41=waCards;
+waCards=function(t){ return _wc41(t)+(t&&t.pin?'<div class="v40-chip" style="font-size:12px;color:var(--text-dim)">📍 '+esc(t.pin.label||'Pinned place')+'</div>':''); };
+
+// ── version ──
+(function(){ window.addEventListener('load',function(){ setTimeout(function(){ try{ document.title='Karma Kshetra™ — DK · Chakra V41'; document.querySelectorAll('.app-ver').forEach(function(e){ e.textContent='V41'; }); }catch(e){} },4500); }); })();
+
+// ── Date fix (backup reader): "3 December", "3rd of Dec" and "12/3" were missed and became tomorrow ──
+var _pd41=parseDueFromText;
+parseDueFromText=function(text){
+  var r=_pd41(text), t=String(text||'').toLowerCase();
+  try{
+    if(/\b(day after tomorrow|overmorrow|tomorrow|tmrw|tmr|today|tonight|this evening|this afternoon|this morning)\b/.test(t)) return r;
+    var now=nowWall(), today=startOfDay(now), m=null, mon=null, day=null;
+    var a=/\b(\d{1,2})(?:st|nd|rd|th)?\s+(?:of\s+)?(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\b/.exec(t);
+    if(a && _MON3[a[2].slice(0,3)]!==undefined){ mon=_MON3[a[2].slice(0,3)]; day=+a[1]; }
+    else { var n=/(?:^|[^\d\/:.])(\d{1,2})\/(\d{1,2})(?:\/(\d{2,4}))?(?![\d\/:])/.exec(t); if(n && +n[1]>=1 && +n[1]<=12 && +n[2]>=1 && +n[2]<=31){ mon=+n[1]-1; day=+n[2]; } }
+    if(mon===null || day<1 || day>31) return r;
+    var cand=new Date(today.getFullYear(),mon,day);
+    if(cand.getMonth()!==mon) return r;
+    if(cand.getTime()<today.getTime()) cand=new Date(today.getFullYear()+1,mon,day);
+    return {dueDate:ymdOf(cand), dueTime:(r&&r.dueTime)||parseClockTime(t)||null};
+  }catch(e){ return r; }
+};
 </script>
 
 <!-- KRISHNA MODE BADGE -->

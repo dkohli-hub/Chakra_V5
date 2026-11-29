@@ -64,3 +64,11 @@ class Task(Base):
     date_reason = Column(Text, nullable=True)
     source_url = Column(Text, nullable=True)
     task_code = Column(Text, nullable=True)
+    # V41: person the task is about, their Google contact card (and whose name it was
+    # looked up for), the lookup status, the location pin and DK's yes/no to pinning.
+    contact_name = Column(Text, nullable=True)
+    contact_card = Column(JSON, nullable=True)
+    contact_card_for = Column(Text, nullable=True)
+    contact_state = Column(Text, nullable=True)
+    pin = Column(JSON, nullable=True)
+    pin_ask = Column(Text, nullable=True)
