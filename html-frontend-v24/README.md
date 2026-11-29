@@ -1,9 +1,9 @@
 # html-frontend-v24
 
-DK's current prototype (V43; the folder keeps its V24 name so the Render site is unchanged), served as its own static site. It uses the same backend
+DK's current prototype (V44; the folder keeps its V24 name so the Render site is unchanged), served as its own static site. It uses the same backend
 and the same database as `html-frontend` (V22), which stays as it is.
 
-- `index.html` — DK's prototype (now V43, from Chakra_v43_Prototype_112926_v1.html), unchanged (it already has
+- `index.html` — DK's prototype (now V44, from Chakra_v44_Prototype_112926_v1.html), unchanged (it already has
   `var USER_ACCOUNTS = [];` and `<script src="chakra-api.js"></script>`).
 - `chakra-api.js` — a copy of the V22 adapter with two V24 additions:
   - after tasks load it calls `remInit()`, which starts the reminders bell and Location AI mode;
@@ -27,6 +27,10 @@ V38 changes (adapter + backend):
 V43: Super Tasks (group tasks under one ST_ code and one date window). No backend change: the code is kept in the task details note
 ("Super Task ID: ST_XXX"), which is already stored; the separate superTaskId field is not sent to the server.
 
+
+V44: Super Tasks get a short name (up to 20 characters), can be renamed, have a task taken out or be dissolved,
+and the tree can be sent by Text, Email or WhatsApp; pop-ups now open in the centre of the screen. No backend change:
+the name is kept in the details note ("Super Task Name: ..."); the superTaskName field is not sent to the server.
 
 V42: finds a person's name in the task title by itself. Three more fields, added at startup:
 `contact_auto` (name picked automatically), `contact_manual` (DK set or cleared it, so it is not

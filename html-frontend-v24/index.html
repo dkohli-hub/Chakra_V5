@@ -1073,6 +1073,27 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;width:
 .v41-ov{z-index:10060;align-items:center;}
 .v41-ov .v41-box{border-radius:18px;margin:0 14px;}
 </style>
+<style id="v44css">
+/* v44: every pop-up and message box in the centre of the screen */
+.sp-modal,.cal-modal,.fab-overlay,.wa-ov,.v40-ov,.v43-ov,.exp-modal{align-items:center!important;justify-content:center!important;padding:14px!important;box-sizing:border-box}
+.sp-box,.exp-box,.wa-box,.fab-panel,.v43-card{border-radius:18px!important;margin-bottom:0!important;width:100%;max-width:480px;max-height:84vh!important;box-sizing:border-box}
+#fabOverlay .fab-panel{margin-bottom:0!important}
+.v43-card{border-top-width:5px}
+.toast{bottom:auto!important;top:46%!important}
+.v37-banner{top:50%!important;transform:translate(-50%,-50%)!important}
+.v43-fit{display:inline-block;margin-top:4px;padding:2px 8px;border-radius:10px;background:rgba(155,63,196,.22);color:#D9A9F2;font-size:11.5px;font-weight:700;align-self:flex-start}
+.v44-grow .v43-badge{margin-right:8px}
+.v44-nm{display:flex;flex-direction:column;gap:4px;font-size:11.5px;opacity:.95;margin:12px 0}
+.v44-nm input,.v44-nm textarea{padding:10px;border-radius:10px;border:1px solid var(--border,#444);background:var(--surface2,#25252c);color:inherit;font-size:14px;font-family:inherit}
+.v44-dn{margin-top:10px;font-size:17px;font-weight:700}.v44-dn2{margin-left:8px;font-size:14px}
+.v44-gb,.v44-tb{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.v44-gb button,.v44-tb button{flex:1;padding:8px 6px;border-radius:9px;border:1px solid #9B3FC4;background:none;color:inherit;font-size:12.5px}
+.v44-gb button.d{border-color:#E07A5F;color:#E07A5F}
+.v44-pr{padding:9px 10px;margin:4px 0;border-radius:10px;border:1px solid var(--border,#3a3a44);background:var(--surface2,#25252c);display:flex;flex-direction:column;font-size:14px;cursor:pointer}
+.v44-pr small{opacity:.65;font-size:11.5px}.v44-pr.on{border-color:#9B3FC4;background:rgba(155,63,196,.18)}
+.v44-send{flex-wrap:wrap}.v44-send .v43-go,.v44-send .v43-bk{flex:1;padding:10px 8px;font-size:13px}
+.v43-ft small{opacity:.7;font-size:11px}
+</style>
 <style id="v43css">
 /* v43: Align tasks */
 .v43-ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9500;display:flex;align-items:flex-end;justify-content:center;padding:0}
@@ -7755,6 +7776,230 @@ function v43Today(){
 var _rt43=renderTab;
 renderTab=function(id){ var r=_rt43.apply(this,arguments); try{ if(id==='today') v43Today(); }catch(e){} return r; };
 (function(){ window.addEventListener('load',function(){ setTimeout(function(){ try{ document.title='Karma Kshetra™ — DK · Chakra V43'; document.querySelectorAll('.app-ver').forEach(function(e){ e.textContent='V43'; }); }catch(e){} },6500); }); })();
+
+// ═══════════ v44 LAYER (DK, 29 Nov 2026) ═══════════
+// 1 every pop-up and message box opens in the centre of the screen
+// 2 a super task has a short name (up to 20 characters) beside its ST_ code
+// 3 Align tasks lists the super tasks too, and flags new tasks that fit one
+// 4 add a task to a super task, take one out, rename a group, dissolve a group
+// 5 Forward a task from the super task tree (Text, Email, WhatsApp, editable message)
+APP_VERSION=44; APP_BUILD_DATE='11/29/26';
+try{ ABOUT_INFO.build='Version 44'; ABOUT_INFO.verdate='44 · '+APP_BUILD_DATE; }catch(e){}
+var V44_NAME_MAX=20;
+function v44Clean(n){ return String(n||'').replace(/\s+/g,' ').trim().slice(0,V44_NAME_MAX); }
+function v44Name(code){ var r=''; v43Members(code).some(function(t){ var m=/Super Task Name:\s*(.*)/.exec(t.details||''), n=t.superTaskName||(m&&m[1]); if(n){ r=v44Clean(n); return true; } return false; }); return r; }
+function v44SetName(code,name){ name=v44Clean(name); v43Members(code).forEach(function(t){ t.superTaskName=name||null; if(name) v37SetNote(t,'Super Task Name',name); else t.details=String(t.details||'').replace(/^Super Task Name:.*\n?/m,'').trim(); }); }
+var _w44=v43Window;
+v43Window=function(code){ var w=_w44(code); if(w) return w; var mx=''; v43Members(code).forEach(function(t){ if(t.dueDate&&t.dueDate>mx) mx=t.dueDate; }); return mx?{from:mx,to:mx}:null; };
+function v43Desc(t){ return String(t.details||'').replace(/^(Booking ID|Super ID|Task ID|Super Task ID|Super Task window|Super Task Name):.*$/gm,'').replace(/\n{2,}/g,'\n').trim(); }
+var _d44=v37Draft;
+v37Draft=function(t){ return _d44(Object.assign({},t,{details:v43Desc(t)})); };
+function v44WinTxt(w){ return w?(w.from===w.to?v43Fmt(w.from):v43Fmt(w.from)+' to '+v43Fmt(w.to)):''; }
+function v44Label(c){ var n=v44Name(c); return c+(n?' · '+n:''); }
+function v44OpenGroups(){ return v43AllCodes().filter(function(c){ return v43Members(c).some(function(t){ return !t.completed; }); }); }
+
+// ── which new tasks look like they belong to an existing super task ──
+function v44Fits(){
+  var groups=v44OpenGroups(), df={}, gw={}, out={};
+  state.tasks.forEach(function(t){ if(t.completed) return; v43Words(t).forEach(function(w){ df[w]=(df[w]||0)+1; }); });
+  groups.forEach(function(c){ var s={}; v43Members(c).forEach(function(m){ v43Words(m).forEach(function(w){ s[w]=1; }); }); v44Name(c).toLowerCase().split(/[^a-z0-9]+/).forEach(function(w){ if(w.length>2&&!V42_STOP[w]) s[w]=1; }); gw[c]=s; });
+  state.tasks.filter(v43Eligible).forEach(function(t){ var best=null,bs=0; groups.forEach(function(c){ var sc=0; v43Words(t).forEach(function(w){ if(gw[c][w]&&df[w]<=12) sc++; }); if(sc>bs){ bs=sc; best=c; } }); if(best) out[t.id]=best; });
+  return out;
+}
+V43.join=''; V43.fit={}; V43.name=''; V43.fwd=null;
+function v43Open(pre){
+  pre=(pre&&pre.ids!==undefined)?pre:{};
+  V43.sel={}; (pre.ids||[]).forEach(function(i){ V43.sel[i]=1; }); V43.join=pre.join||''; V43.q=''; V43.step=1; V43.from=''; V43.to=''; V43.skip={}; V43.done=null; V43.name=''; V43.fwd=null; V43.fit=v44Fits();
+  v43Ov(); v43Render(); v43Suggest();
+}
+function v43Row(t){
+  var on=!!V43.sel[t.id], f=V43.fit[t.id];
+  return '<label class="v43-row'+(on?' on':'')+'"><input type="checkbox" '+(on?'checked ':'')+'onchange="v43Tick(\''+t.id+'\',this.checked)"><span class="v43-rt">'+esc(t.shortTitle||t.title)+'<small>'+effW(t)+' · '+esc(t.timeHorizon||'no date')+' · '+esc(t.bucket||'')+'</small>'+(f?'<span class="v43-fit">Fits '+f+(v44Name(f)?' · '+esc(v44Name(f)):'')+'</span>':'')+'</span></label>';
+}
+function v43Tick(id,on){ if(on){ V43.sel[id]=1; if(V43.fit[id]&&!V43.join) V43.join=V43.fit[id]; } else delete V43.sel[id]; v43Render(true); }
+function v44Join(c,on){ V43.join=on?c:''; v43Render(true); }
+function v44GroupRow(c){
+  var on=V43.join===c, ms=v43Members(c), op=ms.filter(function(t){return !t.completed;}).length;
+  return '<label class="v43-row v44-grow'+(on?' on':'')+'"><input type="checkbox" '+(on?'checked ':'')+'onchange="v44Join(\''+c+'\',this.checked)"><span class="v43-rt"><span><span class="v43-badge">'+c+'</span>'+esc(v44Name(c))+'</span><small>'+op+' open of '+ms.length+(v43Window(c)?' · '+v44WinTxt(v43Window(c)):'')+'</small></span></label>';
+}
+function v44CanNext(){ var n=Object.keys(V43.sel).length; return V43.join?n>=1:n>=2; }
+function v43Render(keep,fromSearch){
+  var o=v43Ov(), box=o.querySelector('.v43-body'), sc=box?box.scrollTop:0, h='';
+  if(V43.fwd){ v44FwdRender(); return; }
+  if(V43.done){ o.innerHTML=v43DoneHtml(); return; }
+  if(V43.step===2){ o.innerHTML=v43Step2(); return; }
+  var all=state.tasks.filter(v43Eligible), q=V43.q.trim().toLowerCase();
+  var match=function(t){ return !q || (String(t.title||'')+' '+String(t.details||'')).toLowerCase().indexOf(q)>=0; };
+  var gl=v44OpenGroups().filter(function(c){ return !q || (c+' '+v44Name(c)+' '+v43Members(c).map(function(t){return t.title;}).join(' ')).toLowerCase().indexOf(q)>=0; });
+  var shown={}, fitRows='', grp='';
+  all.forEach(function(t){ if(V43.fit[t.id]&&match(t)){ shown[t.id]=1; fitRows+=v43Row(t); } });
+  if(!q) (V43.groups||[]).forEach(function(g,i){ var ts=g.map(function(id){return tdTask(id);}).filter(function(t){return t&&!shown[t.id];}); if(ts.length<2) return; ts.forEach(function(t){ shown[t.id]=1; });
+    grp+='<div class="v43-gh"><b>Looks alike · '+ts.length+' tasks</b><button type="button" onclick="v43TickGroup('+i+')">Tick all</button></div>'+ts.map(v43Row).join(''); });
+  var rest=all.filter(function(t){ return !shown[t.id] && match(t); });
+  var n=Object.keys(V43.sel).length, can=v44CanNext();
+  h='<div class="v43-card" role="dialog" aria-label="Align tasks"><div class="v43-hd"><b>🧩 Align tasks</b><button type="button" class="v43-x" onclick="v43Close()" aria-label="Close">✕</button></div>'
+   +'<div class="v43-sub">Tick tasks that belong together. To add them to a super task you already have, tick that super task too.</div>'
+   +'<input class="v43-q" type="search" id="v43Q" placeholder="Find tasks or super tasks by a word" value="'+esc(V43.q)+'" oninput="v43Q(this.value)">'
+   +'<div class="v43-body">'
+   +(gl.length?'<div class="v43-gh"><b>Super tasks</b><span>'+gl.length+'</span></div>'+gl.map(v44GroupRow).join(''):'')
+   +(fitRows?'<div class="v43-gh"><b>Looks like it fits a super task</b><span>'+(fitRows.split('<label').length-1)+'</span></div>'+fitRows:'')
+   +(V43.busy&&!q?'<div class="v43-note">Looking for tasks that look alike…</div>':'')
+   +(!q&&V43.groups&&!V43.groups.length&&!fitRows&&!V43.busy?'<div class="v43-note">No obvious matches. Tick tasks from the list below, or search by a word.</div>':'')
+   +grp
+   +(rest.length?'<div class="v43-gh"><b>'+(q?'Matching open tasks':'Other open tasks')+'</b><span>'+rest.length+'</span></div>'+rest.map(v43Row).join(''):(q&&!gl.length&&!fitRows?'<div class="v43-note">Nothing matches that word.</div>':''))
+   +'<div class="v43-note sm">Only task titles and the first words of the notes are read to find matches. ITC tasks are never used, and a task can sit in one super task only.'+(V43.src==='local'?' (Matched by shared words, the AI engine was not used.)':'')+'</div>'
+   +'</div><div class="v43-ft"><span>'+n+' ticked'+(V43.join?'<br><small>joining '+V43.join+'</small>':'')+'</span><button type="button" class="v43-go" '+(can?'':'disabled ')+'onclick="v43Next()">Next ›</button></div></div>';
+  o.innerHTML=h;
+  var nb=o.querySelector('.v43-body'); if(nb&&keep) nb.scrollTop=sc;
+  if(fromSearch){ var qi=document.getElementById('v43Q'); if(qi){ qi.focus(); try{ qi.setSelectionRange(qi.value.length,qi.value.length); }catch(e){} } }
+}
+function v43Next(){
+  if(!v44CanNext()) return;
+  if(V43.join){ var w=v43Window(V43.join); if(!w){ toast('That super task has no days yet.','warn',2400); return; } V43.from=w.from; V43.to=w.to; }
+  V43.step=2; V43.skip={}; v43Render();
+}
+function v43Step2(){
+  var today=ymdOf(nowWall()), res=v43Check(), ids=Object.keys(V43.sel), ts=ids.map(tdTask).filter(Boolean), inN=ts.filter(function(t){return v43IsIn(t,res);}).length, J=V43.join;
+  var min=J?1:2, ready=V43.from&&V43.to&&V43.to>=today&&(J||V43.from>=today)&&inN>=min;
+  var we=v43Weekend(0), we2=v43Weekend(1);
+  var rows=ts.map(function(t){ var is=res.issues[t.id]||[], inc=v43IsIn(t,res);
+    return '<label class="v43-row'+(inc?' on':'')+(is.length?' warn':'')+'"><input type="checkbox" '+(inc?'checked ':'')+'onchange="v43Skip(\''+t.id+'\',this.checked)"><span class="v43-rt">'+esc(t.shortTitle||t.title)+'<small>'+effW(t)+' · now '+esc(t.timeHorizon||'no date')+'</small>'+is.map(function(s){ return '<em>⚠ '+esc(s)+'</em>'; }).join('')+'</span></label>'; }).join('');
+  var top=J
+   ?'<div class="v43-note">These tasks join <span class="v43-badge">'+J+'</span>'+esc(v44Name(J))+'. They take the super task\'s last day, '+v43Fmt(V43.to)+', with no time and no order.</div>'+(V43.to<today?'<div class="v43-warn">The days of this super task have passed. Align again with new days, or take the tasks out.</div>':'')
+   :'<div class="v43-chips"><button type="button" class="'+(V43.from===we[0]&&V43.to===we[1]?'on':'')+'" onclick="v43Pick(\'we\')">This weekend</button><button type="button" class="'+(V43.from===we2[0]&&V43.to===we2[1]?'on':'')+'" onclick="v43Pick(\'we2\')">Next weekend</button></div>'
+    +'<div class="v43-dates"><label>From<input type="date" min="'+today+'" value="'+V43.from+'" onchange="v43Date(\'from\',this.value)"></label><label>To (same day for one day)<input type="date" min="'+(V43.from||today)+'" value="'+V43.to+'" onchange="v43Date(\'to\',this.value)"></label></div>'
+    +(V43.from&&V43.from<today?'<div class="v43-warn">That date has passed. Pick today or later.</div>':'')
+    +(V43.from&&V43.to?'<div class="v43-note">All tasks get the last day, '+v43Fmt(V43.to)+', as their date, with no time and no order. Chakra keeps their buckets and weights as they are.</div>':'')
+    +'<label class="v44-nm">Short name for this super task<input id="v44Name" maxlength="'+V44_NAME_MAX+'" placeholder="Up to '+V44_NAME_MAX+' characters, for example Puja prep" value="'+esc(V43.name)+'" oninput="V43.name=this.value"></label>';
+  return '<div class="v43-card" role="dialog" aria-label="Pick days"><div class="v43-hd"><b>🧩 '+(J?'Add to '+J:'When should they be done?')+'</b><button type="button" class="v43-x" onclick="v43Close()" aria-label="Close">✕</button></div>'
+   +'<div class="v43-body">'+top+(res.cap?'<div class="v43-warn">⚠ '+esc(res.cap)+'</div>':'')
+   +'<div class="v43-gh"><b>Tasks</b><span>'+inN+' going</span></div>'+rows
+   +'<div class="v43-note sm">A task with its own earlier date, a booking ID or a set time starts unticked. Tick it only if it can really move.</div></div>'
+   +'<div class="v43-ft"><button type="button" class="v43-bk" onclick="v43Back()">‹ Back</button><button type="button" class="v43-go" '+(ready?'':'disabled ')+'onclick="v43Apply()">'+(J?'Add '+inN+(inN===1?' task':' tasks'):'Align '+inN+' tasks')+'</button></div></div>';
+}
+function v43Apply(){
+  var res=v43Check(), J=V43.join, ts=Object.keys(V43.sel).map(tdTask).filter(Boolean).filter(function(t){ return v43IsIn(t,res); });
+  if(ts.length<(J?1:2)||!V43.from||!V43.to) return;
+  var code=J||v43NewCode(); if(!code){ toast('Could not make a free code. Try again.','warn',2600); return; }
+  var name=J?v44Name(code):v44Clean(V43.name);
+  var stamp=new Date().toISOString(), dt=_ddParse(V43.to), ty=horizonFromDate(dt), win=V43.from===V43.to?V43.from:V43.from+' to '+V43.to;
+  ts.forEach(function(t){
+    t.superTaskId=code; t.dueDate=V43.to; t.dueTime=null; t.dueDateAt=stamp; t.deadlineSetAt=stamp; t.noDateGiven=false;
+    t.timeHorizonType=ty; t.timeHorizon=horizonLabel(ty,dt); t.dateReason=(J?'Added to ':'Aligned with ')+code+' for '+win+'.';
+    v37SetNote(t,'Super Task window',win); if(name){ t.superTaskName=name; v37SetNote(t,'Super Task Name',name); } v37SetNote(t,'Super Task ID',code);
+  });
+  saveState(); try{ renderTab(state.activeTab); updateHeader(); }catch(e){}
+  V43.done={code:code,n:ts.length,from:V43.from,to:V43.to,name:name,join:!!J}; v43Render();
+}
+function v43DoneHtml(){ var d=V43.done; return '<div class="v43-card"><div class="v43-hd"><b>🧩 '+(d.join?'Added':'Aligned')+'</b><button type="button" class="v43-x" onclick="v43Close()" aria-label="Close">✕</button></div><div class="v43-body"><div class="v43-big"><span class="v43-badge big">'+d.code+'</span>'+(d.name?'<div class="v44-dn">'+esc(d.name)+'</div>':'')+'</div><div class="v43-note c">'+d.n+(d.n===1?' task is ':' tasks are ')+(d.join?'now in this super task for ':'together for ')+v44WinTxt({from:d.from,to:d.to})+'. Close them one by one as you finish.</div></div><div class="v43-ft"><button type="button" class="v43-bk" onclick="v43Close()">Done</button><button type="button" class="v43-go" onclick="v43Tree(\''+d.code+'\')">Open the tree</button></div></div>'; }
+
+// ── take out, rename, dissolve ──
+function v44Strip(t){ t.superTaskId=null; t.superTaskName=null; t.details=String(t.details||'').replace(/^(Super Task ID|Super Task window|Super Task Name):.*\n?/gm,'').trim(); }
+function v43Leave(id){ var t=tdTask(id); if(!t) return; var c=v43Code(t); v44Strip(t); saveState(); try{ renderTab(state.activeTab); }catch(e){} openTaskDetail(id); toast('Taken out of '+c,'ok',1800); }
+function v44Out(id){ var t=tdTask(id); if(!t) return; var c=v43Code(t); v44Strip(t); saveState(); try{ renderTab(state.activeTab); }catch(e){} V43.openT=null; v43TreeRender(); toast('Taken out of '+c,'ok',1800); }
+function v44Rename(c){ var v=prompt('Short name for '+c+' (up to '+V44_NAME_MAX+' characters). Leave empty to clear it.',v44Name(c)); if(v===null) return; v44SetName(c,v); saveState(); try{ renderTab(state.activeTab); }catch(e){} v43TreeRender(); }
+function v44Dissolve(c){ if(!confirm('Dissolve '+c+'? The tasks stay in Chakra with their dates. Only the super task code and name are removed.')) return; v43Members(c).forEach(v44Strip); saveState(); try{ renderTab(state.activeTab); }catch(e){} V43.openG=null; v43TreeRender(); toast(c+' dissolved','ok',1800); }
+
+// ── the tree ──
+function v43TreeRender(){
+  var o=v43Ov(); V43.fwd=null;
+  var codes=v43AllCodes(), info=codes.map(function(c){ var ms=v43Members(c), nd=ms.filter(function(x){return x.completed;}).length; return {c:c,ms:ms,nd:nd,fin:nd===ms.length,w:v43Window(c)}; });
+  info.sort(function(a,b){ return (a.fin-b.fin)||String(a.w&&a.w.to||'9').localeCompare(String(b.w&&b.w.to||'9')); });
+  var h='<div class="v43-card" role="dialog" aria-label="Super tasks"><div class="v43-hd"><b>🧩 Super tasks</b><button type="button" class="v43-x" onclick="v43Close()" aria-label="Close">✕</button></div><div class="v43-body">';
+  if(!info.length) h+='<div class="v43-note">No super tasks yet. Tap Align tasks on the Today page to make one.</div>';
+  info.forEach(function(g){
+    var open=V43.openG===g.c, pct=g.ms.length?Math.round(100*g.nd/g.ms.length):0, nm=v44Name(g.c);
+    h+='<div class="v43-g'+(g.fin?' fin':'')+'"><div class="v43-gt" onclick="v43TG(\''+g.c+'\')"><span class="v43-badge">'+g.c+'</span><span class="v43-gm">'+(nm?'<b>'+esc(nm)+'</b><br>':'')+g.nd+' of '+g.ms.length+' done'+(g.w?' · '+v44WinTxt(g.w):'')+'</span><span class="v43-ar">'+(open?'▾':'▸')+'</span></div><div class="v43-pb"><i style="width:'+pct+'%"></i></div>';
+    if(open){
+      h+='<div class="v44-gb"><button type="button" onclick="v44Rename(\''+g.c+'\')">'+(nm?'Rename':'Add a name')+'</button><button type="button" onclick="v43Open({join:\''+g.c+'\'})">＋ Add tasks</button><button type="button" class="d" onclick="v44Dissolve(\''+g.c+'\')">Dissolve</button></div><div class="v43-tree">';
+      g.ms.forEach(function(t,i){ var last=i===g.ms.length-1, bc=V43_BCOL[t.bucket]||'#C9A84C', ot=V43.openT===t.id, d=v43Desc(t);
+        h+='<div class="v43-n"><span class="v43-br" style="border-color:'+bc+'">'+(last?'└':'├')+'</span><div class="v43-nb" style="border-left-color:'+bc+'"><div class="v43-nt'+(t.completed?' dn':'')+'" onclick="v43TT(\''+t.id+'\')"><span>'+(t.completed?'☑':'☐')+'</span> '+esc(t.shortTitle||t.title)+'<small style="color:'+bc+'">'+esc(t.bucket||'')+' · '+effW(t)+'</small></div>'
+          +(ot?'<div class="v43-d">'+(d?esc(d).replace(/\n/g,'<br>'):'<i>No notes on this task.</i>')+'<div class="v44-tb"><button type="button" onclick="v43Close();openTaskDetail(\''+t.id+'\')">Open</button><button type="button" onclick="v44Fwd(\''+t.id+'\')">Forward</button><button type="button" onclick="v44Out(\''+t.id+'\')">Take out</button></div></div>':'')+'</div></div>'; });
+      h+='</div>'; }
+    h+='</div>'; });
+  h+='</div><div class="v43-ft"><button type="button" class="v43-bk" onclick="v43Close()">Close</button><button type="button" class="v43-go" onclick="v43Open()">＋ Align tasks</button></div></div>';
+  o.innerHTML=h;
+}
+
+// ── Forward a task: pick a person, edit the message, send by Text, Email or WhatsApp ──
+function v44Fwd(id){
+  var t=tdTask(id); if(!t) return;
+  V43.done=null; V43.fwd={id:id,q:'',list:[],pick:null,msg:v37Draft(t),touched:false,note:v40Tok()?'':'Google contacts are not connected here. Type a phone number or an email.',tm:null,busy:false};
+  v43Ov(); v44FwdRender();
+}
+function v44FwdIsRaw(q){ q=String(q||'').trim(); return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(q)||q.replace(/\D/g,'').length>=7&&/^[+\d\s().-]+$/.test(q); }
+function v44FwdRes(){
+  var f=V43.fwd, h='';
+  f.list.forEach(function(p,i){ var ph=(p.phones[0]||{}).value||'', em=p.emails[0]||''; h+='<div class="v44-pr'+(f.pick&&f.pick.rn===p.rn?' on':'')+'" onclick="v44FwdPick('+i+')"><b>'+esc(p.name)+'</b><small>'+esc([ph,em].filter(Boolean).join(' · ')||'no number or email')+'</small></div>'; });
+  if(v44FwdIsRaw(f.q)) h+='<div class="v44-pr'+(f.pick&&f.pick.rn==='raw'?' on':'')+'" onclick="v44FwdRaw()"><b>Use '+esc(f.q.trim())+'</b></div>';
+  if(f.busy) h+='<div class="v43-note">Searching your contacts…</div>';
+  else if(f.q.trim().length>=2&&!f.list.length&&!v44FwdIsRaw(f.q)&&!f.note) h+='<div class="v43-note">No contact found for that.</div>';
+  if(f.note) h+='<div class="v43-note sm">'+esc(f.note)+'</div>';
+  return h;
+}
+function v44FwdRender(){
+  var f=V43.fwd, t=tdTask(f.id), o=v43Ov(); if(!t) return;
+  var tg=f.pick?'To: <b>'+esc(f.pick.name)+'</b>'+(f.pick.num?' · '+esc(f.pick.num):'')+(f.pick.mail?' · '+esc(f.pick.mail):''):'Pick who to send it to';
+  o.innerHTML='<div class="v43-card" role="dialog" aria-label="Forward task"><div class="v43-hd"><b>↗ Forward task</b><button type="button" class="v43-x" onclick="v43Close()" aria-label="Close">✕</button></div>'
+   +'<div class="v43-body"><div class="v43-note"><b>'+esc(t.shortTitle||t.title)+'</b></div>'
+   +'<input class="v43-q v44-fq" id="v44Fq" type="search" placeholder="Search your contacts by name, or type a number or email" value="'+esc(f.q)+'" oninput="v44FwdQ(this.value)" style="margin:0 0 6px;width:100%;box-sizing:border-box">'
+   +'<div id="v44Res">'+v44FwdRes()+'</div><div class="v43-note v44-to" id="v44To">'+tg+'</div>'
+   +'<label class="v44-nm">Message (edit it as you like)<textarea id="v44Msg" rows="6" oninput="V43.fwd.msg=this.value;V43.fwd.touched=true">'+esc(f.msg)+'</textarea></label></div>'
+   +'<div class="v43-ft v44-send"><button type="button" class="v43-bk" onclick="v43Tree(\''+(v43Code(t)||'')+'\')">‹ Back</button>'+(SETTINGS.wa?'<button type="button" class="v43-go" onclick="v44FwdSend(\'wa\')">WhatsApp</button>':'')+'<button type="button" class="v43-go" onclick="v44FwdSend(\'sms\')">Text</button><button type="button" class="v43-go" onclick="v44FwdSend(\'mail\')">Email</button></div></div>';
+}
+function v44FwdQ(v){
+  var f=V43.fwd; f.q=v; clearTimeout(f.tm); f.pick=(f.pick&&f.pick.rn==='raw')?null:f.pick;
+  var upd=function(){ var r=document.getElementById('v44Res'); if(r) r.innerHTML=v44FwdRes(); };
+  if(v.trim().length<2||v44FwdIsRaw(v)||!v40Tok()){ f.list=[]; f.busy=false; upd(); return; }
+  f.busy=true; upd();
+  f.tm=setTimeout(function(){ var q=f.q.trim(); v40Search(q,function(list,err){ if(V43.fwd!==f||f.q.trim()!==q) return; f.busy=false; f.list=list||[]; f.note=err?('Could not search contacts ('+err+'). Type a number or an email.'):''; upd(); }); },450);
+}
+function v44FwdSetPick(p){
+  var f=V43.fwd; f.pick=p;
+  if(!f.touched){ var first=String(p.name||'').split(' ')[0]; if(first&&p.rn!=='raw'){ f.msg=f.msg.replace(/^Hi\b[^\n—]*—/,'Hi '+first+' —'); } var ta=document.getElementById('v44Msg'); if(ta) ta.value=f.msg; }
+  var r=document.getElementById('v44Res'); if(r) r.innerHTML=v44FwdRes();
+  var to=document.getElementById('v44To'); if(to) to.innerHTML='To: <b>'+esc(p.name)+'</b>'+(p.num?' · '+esc(p.num):'')+(p.mail?' · '+esc(p.mail):'');
+}
+function v44FwdPick(i){ var p=V43.fwd.list[i]; if(!p) return; v44FwdSetPick({rn:p.rn||('c'+i),name:p.name,num:(p.phones[0]||{}).value||'',mail:p.emails[0]||''}); }
+function v44FwdRaw(){ var q=V43.fwd.q.trim(); v44FwdSetPick({rn:'raw',name:q,num:/@/.test(q)?'':q,mail:/@/.test(q)?q:''}); }
+function v44FwdSend(how){
+  var f=V43.fwd, t=tdTask(f.id), p=f.pick; if(!t) return;
+  var ta=document.getElementById('v44Msg'); if(ta) f.msg=ta.value; var m=f.msg;
+  if(!p){ toast('Pick who to send it to first.','warn',2400); return; }
+  if(how==='wa'){ var d=v37Digits(p.num); if(!d){ toast('No phone number for '+p.name+'.','warn',2600); return; } window.open('https://wa.me/'+d+'?text='+encodeURIComponent(m),'_blank'); }
+  if(how==='sms'){ var n=v37Digits(p.num); if(!n){ toast('No phone number for '+p.name+'.','warn',2600); return; } window.location.href='sms:+'+n+'&body='+encodeURIComponent(m); }
+  if(how==='mail'){ if(!p.mail){ toast('No email for '+p.name+'.','warn',2600); return; } var subj=String(t.title||'').replace(/\s*\[[A-Z0-9]{3}\]\s*$/,''); window.location.href='mailto:'+encodeURIComponent(p.mail)+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(m); }
+}
+
+// ── task pop-up: super task block (or an Add button) ──
+var _otd44=openTaskDetail;
+openTaskDetail=function(id){
+  _otd44(id);
+  try{
+    var t=tdTask(id), box=document.getElementById('taskDetailBox'); if(!t||!box) return; var old=box.querySelector('.v43-det'); if(old) old.remove();
+    var c=v43Code(t), d=document.createElement('div'); d.className='td-sch v43-det';
+    if(c){
+      var ms=v43Members(c), nd=ms.filter(function(x){return x.completed;}).length, w=v43Window(c), nm=v44Name(c);
+      d.innerHTML='<h4>🧩 Super task</h4><div><span class="v43-badge big">'+c+'</span>'+(nm?'<b class="v44-dn2">'+esc(nm)+'</b>':'')+'<div class="v43-dn">'+nd+' of '+ms.length+' done'+(w?' · '+v44WinTxt(w):'')+'</div></div><div class="row"><button type="button" onclick="closeTaskDetail();v43Tree(\''+c+'\')">See the group</button><button type="button" onclick="v43Leave(\''+id+'\')">Take this task out</button></div>';
+    } else if(!t.completed && topArea(t)!=='ITC'){
+      d.innerHTML='<h4>🧩 Super task</h4><div class="row"><button type="button" onclick="closeTaskDetail();v43Open({ids:[\''+id+'\']})">Add to a super task</button></div>';
+    } else return;
+    var cf=box.querySelector('.v40-cf'), codes=box.querySelector('.v37-codes'); if(cf) cf.parentNode.insertBefore(d,cf); else if(codes) codes.parentNode.insertBefore(d,codes); else box.insertBefore(d,box.firstChild?box.firstChild.nextSibling:null);
+  }catch(e){}
+};
+
+// ── Today page: live line shows the short name ──
+function v43Today(){
+  var p=document.getElementById('pane-today'); if(!p||p.querySelector('.v43-wrap')) return;
+  var anchor=p.querySelector('.saarthi-btn')||p.querySelector('.bat-add-btn'); if(!anchor) return;
+  var today=ymdOf(nowWall()), codes=v43AllCodes(), n=codes.length;
+  var live=codes.filter(function(c){ var w=v43Window(c), ms=v43Members(c).filter(function(t){return !t.completed;}); return w&&ms.length&&w.from<=today&&today<=w.to; });
+  var d=document.createElement('div'); d.className='v43-wrap';
+  d.innerHTML='<button type="button" class="v43-btn" onclick="v43Open()">🧩 Align tasks</button>'+(n?'<button type="button" class="v43-btn alt" onclick="v43Tree()">Super tasks · '+n+'</button>':'')
+    +live.map(function(c){ var o=v43Members(c).filter(function(t){return !t.completed;}).length, nm=v44Name(c); return '<div class="v43-live" onclick="v43Tree(\''+c+'\')"><span class="v43-badge">'+c+'</span>'+(nm?esc(nm)+' ':'')+'is in its days now · '+o+' open</div>'; }).join('');
+  anchor.insertAdjacentElement('afterend',d);
+}
+(function(){ window.addEventListener('load',function(){ setTimeout(function(){ try{ document.title='Karma Kshetra™ — DK · Chakra V44'; document.querySelectorAll('.app-ver').forEach(function(e){ e.textContent='V44'; }); }catch(e){} },7500); }); })();
 </script>
 
 <!-- KRISHNA MODE BADGE -->
