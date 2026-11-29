@@ -54,6 +54,9 @@ class TaskCreate(BaseModel):
     contact_state: Optional[str] = None
     pin: Optional[Any] = None
     pin_ask: Optional[str] = None
+    contact_auto: Optional[bool] = None
+    contact_manual: Optional[bool] = None
+    contact_tried: Optional[bool] = None
 
 
 class TaskUpdate(BaseModel):
@@ -106,6 +109,9 @@ class TaskUpdate(BaseModel):
     contact_state: Optional[str] = None
     pin: Optional[Any] = None
     pin_ask: Optional[str] = None
+    contact_auto: Optional[bool] = None
+    contact_manual: Optional[bool] = None
+    contact_tried: Optional[bool] = None
 
 
 class TaskOut(BaseModel):
@@ -161,6 +167,9 @@ class TaskOut(BaseModel):
     contact_state: Optional[str] = None
     pin: Optional[Any] = None
     pin_ask: Optional[str] = None
+    contact_auto: Optional[bool] = None
+    contact_manual: Optional[bool] = None
+    contact_tried: Optional[bool] = None
 
     class Config:
         from_attributes = True

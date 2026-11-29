@@ -100,6 +100,9 @@ async def create_task(
         contact_state=body.contact_state,
         pin=body.pin,
         pin_ask=body.pin_ask,
+        contact_auto=body.contact_auto,
+        contact_manual=body.contact_manual,
+        contact_tried=body.contact_tried,
     )
     db.add(task)
     await db.commit()
@@ -244,6 +247,9 @@ async def bulk_import(
                 contact_state=raw.get("contact_state") or raw.get("contactState"),
                 pin=raw.get("pin"),
                 pin_ask=raw.get("pin_ask") or raw.get("pinAsk"),
+                contact_auto=bool(raw.get("contact_auto") or raw.get("contactAuto")),
+                contact_manual=bool(raw.get("contact_manual") or raw.get("contactManual")),
+                contact_tried=bool(raw.get("contact_tried") or raw.get("contactTried")),
             )
             db.add(t)
             added += 1

@@ -33,6 +33,10 @@ _V38_COLUMNS = [
     "ALTER TABLE tasks ADD COLUMN IF NOT EXISTS contact_state TEXT",
     "ALTER TABLE tasks ADD COLUMN IF NOT EXISTS pin JSON",
     "ALTER TABLE tasks ADD COLUMN IF NOT EXISTS pin_ask TEXT",
+    # V42: was the person picked from the title automatically, set/cleared by DK, already tried
+    "ALTER TABLE tasks ADD COLUMN IF NOT EXISTS contact_auto BOOLEAN",
+    "ALTER TABLE tasks ADD COLUMN IF NOT EXISTS contact_manual BOOLEAN",
+    "ALTER TABLE tasks ADD COLUMN IF NOT EXISTS contact_tried BOOLEAN",
 ]
 
 

@@ -1073,6 +1073,12 @@ input[type=date],input[type=time]{-webkit-appearance:none;appearance:none;width:
 .v41-ov{z-index:10060;align-items:center;}
 .v41-ov .v41-box{border-radius:18px;margin:0 14px;}
 </style>
+<style id="v42css">
+.v41-pin .v40-b{white-space:nowrap;flex:none;}
+.v41-pin .v40-in{flex:1 1 auto;min-width:0;width:auto;}
+.v42-dkpill{margin:0!important;padding:6px 12px!important;font-size:11px!important;letter-spacing:.02em!important;white-space:nowrap;width:auto!important;display:inline-block!important;}
+.rem-card .v40-pill{margin:8px 14px 4px;}
+</style>
 </head>
 <body>
 <div class="login-overlay" id="loginOverlay">
@@ -7175,10 +7181,10 @@ commitTasks=function(){
 var _rg40=renderGather;
 renderGather=function(){
   _rg40();
-  try{ var ta=document.getElementById('gatherText'); if(ta && !document.getElementById('v40GContact')){ var i=document.createElement('input'); i.id='v40GContact'; i.className='v40-in'; i.placeholder='Contact (optional): a name in your Google contacts'; ta.parentNode.insertBefore(i,ta.nextSibling); } }catch(e){}
+  try{ var ta=document.getElementById('gatherText'); if(ta && !document.getElementById('v40GContact')){ var i=document.createElement('input'); i.id='v40GContact'; i.className='v40-in'; i.placeholder='Contact (optional). Chakra picks it from your words'; ta.parentNode.insertBefore(i,ta.nextSibling); } }catch(e){}
 };
 document.addEventListener('DOMContentLoaded',function(){
-  try{ var ta=document.getElementById('fabPanelText'); if(ta && !document.getElementById('v40FContact')){ var i=document.createElement('input'); i.id='v40FContact'; i.className='v40-in'; i.placeholder='Contact (optional): a name in your Google contacts'; ta.parentNode.insertBefore(i,ta.nextSibling); } }catch(e){}
+  try{ var ta=document.getElementById('fabPanelText'); if(ta && !document.getElementById('v40FContact')){ var i=document.createElement('input'); i.id='v40FContact'; i.className='v40-in'; i.placeholder='Contact (optional). Chakra picks it from your words'; ta.parentNode.insertBefore(i,ta.nextSibling); } }catch(e){}
 });
 
 // The contact card
@@ -7348,7 +7354,7 @@ function v41Pump(){
     // retry places that were saved without map coordinates
     state.tasks.forEach(function(t){ if(t.pin&&t.pin.lat===null&&t.pin.addr&&SETTINGS.mapsKey&&!t.pin.busy){ t.pin.busy=1; v41Geocode(t.pin.addr,function(g){ t.pin.busy=0; if(g){ t.pin.addr=g.addr; t.pin.lat=g.lat; t.pin.lng=g.lng; saveState(); } }); } });
     // then the next question
-    for(var i=0;i<state.tasks.length;i++){ var t=state.tasks[i]; if(!t.completed&&t.contactCard&&t.contactCardFor===t.contactName&&t.contactCard.address&&!t.pinAsk&&!V41.askSkip[t.id]){ v41Ask(t.id); return; } }
+    for(var i=0;i<state.tasks.length;i++){ var t=state.tasks[i]; if(!t.completed&&t.contactCard&&t.contactCardFor===t.contactName&&t.contactCard.address&&!t.pinAsk&&!V41.askSkip[t.id]&&!v42Remote(t)){ v41Ask(t.id); return; } }
   }catch(e){}
 }
 setInterval(v41Pump,4000);
@@ -7430,6 +7436,95 @@ parseDueFromText=function(text){
     return {dueDate:ymdOf(cand), dueTime:(r&&r.dueTime)||parseClockTime(t)||null};
   }catch(e){ return r; }
 };
+
+// ═══════════ v42 LAYER (DK, 28 Nov 2026) ═══════════
+// 1 Chakra picks the contact from the task's own words (you can edit or clear it)
+// 2 the "Link" button no longer wraps
+// 3 "Initiate another task" on every task pop-up, and no longer cut off on the reminder card
+var V42_STOP={}; ('the a an and or but to from of for in on at by with about as is it its this that these those my me i you he she him her them they we us our your his their who whom what when where why how if so then than also just only very really please need needs want wants have has had will would should could can may might must shall do does did done get got go going come see look find make take give tell ask call phone text message email mail meet visit ping remind talk speak follow up back out over into onto off all any each some more most much many one two three four five tomorrow today tonight tomorrow later now soon again next last this coming monday tuesday wednesday thursday friday saturday sunday january february march april may june july august september october november december jan feb mar apr jun jul aug sep sept oct nov dec am pm noon midnight morning evening afternoon night week weekend month year day days hour hours minute minutes min mins on before after until till during within regarding re about around between health insurance appointment meeting call task reminder note notes new old good very important urgent asap work home office ok okay yes no not dont cant wont also still already ever never always sometimes maybe'.split(' ')).forEach(function(w){ V42_STOP[w]=1; });
+function v42Strip(n){ return String(n||'').replace(/^\s*(dr|mr|mrs|ms|prof|doctor)\.?\s+/i,'').trim(); }
+function v42Remote(t){ return /\b(call|calling|phone|dial|text|message|email|e-mail|whatsapp|ping|zoom|video call)\b/i.test(String((t&&t.title)||'')); }
+function v42Names(text){
+  var s=String(text||'').replace(/\s+/g,' ').trim(), out=[], seen={};
+  function ok(w){ w=String(w||'').toLowerCase().replace(/[^a-zà-ɏ'’-]/g,''); return w.length>1 && !V42_STOP[w]; }
+  function add(n){ n=String(n||'').replace(/[.,;:!?]+$/,'').trim(); var k=n.toLowerCase(); if(!n||seen[k]||!v42Strip(n)) return; seen[k]=1; out.push(n); }
+  var W="[A-Za-zÀ-ɏ'’-]+";
+  var cue=new RegExp("\\b(?:call(?:ing)?|phone|text|message|e-?mail|whatsapp|meet(?:ing)?|see|visit|ping|remind|ask|tell|talk(?: to)?|speak(?: to)?|follow[- ]?up(?: with| on)?|get in touch with|reach out to|catch up with|lunch with|dinner with|coffee with|contact|with|to)\\s+((?:dr|mr|mrs|ms|prof)\\.?\\s+)?("+W+")(?:\\s+("+W+"))?","gi");
+  var m; while((m=cue.exec(s))){ var ti=(m[1]||'').trim(), a=m[2], b=m[3]; if(!ok(a)) continue; var pre=ti?ti+' ':''; if(b&&ok(b)) add(pre+a+' '+b); add(pre+a); }
+  var cap=new RegExp("(?:^|[^.!?]\\s)((?:Dr|Mr|Mrs|Ms|Prof)\\.?\\s+)?([A-ZÀ-Ý][a-zà-ɏ'’-]+)(?:\\s+([A-ZÀ-Ý][a-zà-ɏ'’-]+))?","g");
+  while((m=cap.exec(s))){ var t2=(m[1]||'').trim(), a2=m[2], b2=m[3]; if(!ok(a2)) continue; var p2=t2?t2+' ':''; if(b2&&ok(b2)) add(p2+a2+' '+b2); add(p2+a2); }
+  return out;
+}
+function v42Detect(id){
+  var t=tdTask(id); if(!t||t.contactName||t.contactManual||t.contactTried||t.completed) return;
+  if(!v40Tok()) return;
+  var cands=v42Names(t.title).slice(0,4); t.contactTried=true; saveState();
+  if(!cands.length) return;
+  (function next(i){
+    if(i>=cands.length) return;
+    v40Search(v42Strip(cands[i]),function(list,err){
+      if(err){ t.contactTried=false; return; }
+      var tt=tdTask(id); if(!tt||tt.contactName||tt.contactManual) return;
+      if(list&&list.length){ tt.contactName=cands[i]; tt.contactAuto=true; tt.contactState='looking'; saveState(); v40Lookup(id,true); v42RefreshField(id); }
+      else next(i+1);
+    });
+  })(0);
+}
+var V42={open:null};
+function v42RefreshField(id){
+  try{
+    var t=tdTask(id), box=document.getElementById('taskDetailBox'); if(!t||!box||V42.open!==id) return;
+    var m=document.getElementById('taskDetailModal'); if(!m||m.style.display!=='flex') return;
+    var cf=box.querySelector('.v40-cf'); if(!cf) return; var tmp=document.createElement('div'); tmp.innerHTML=v40ContactFieldHtml(t); cf.parentNode.replaceChild(tmp.firstChild,cf);
+  }catch(e){}
+}
+var _cf42=v40ContactFieldHtml;
+v40ContactFieldHtml=function(t){
+  var h=_cf42(t).replace('placeholder="For example Sonia"','placeholder="Chakra picks it from your message. Type to change."');
+  if(t.contactName&&t.contactAuto&&!t.contactManual){ var i=h.lastIndexOf('</div>'); h=h.slice(0,i)+'<div class="v40-cfs"><span>Picked up from your message. Edit it if it is wrong, or clear it.</span></div></div>'; }
+  else if(!t.contactName&&!t.contactManual&&!t.contactTried){ var j=h.lastIndexOf('</div>'); h=h.slice(0,j)+'<div class="v40-cfs"><span>Looking for a name in your message…</span></div></div>'; }
+  return h;
+};
+var _sc42=v40SetContact;
+v40SetContact=function(id,v){ var t=tdTask(id); if(t){ t.contactManual=true; t.contactAuto=false; } _sc42(id,v); };
+var _ct42=commitTasks;
+commitTasks=function(){
+  var before=state.tasks.length, r=_ct42.apply(this,arguments);
+  try{ state.tasks.slice(before).forEach(function(t){ setTimeout(function(){ v42Detect(t.id); },3200); }); }catch(e){}
+  return r;
+};
+var _otd42=openTaskDetail;
+openTaskDetail=function(id){
+  V42.open=id; _otd42(id);
+  try{ var t=tdTask(id); if(t&&!t.contactName&&!t.contactManual&&!t.contactTried){ if(v40Tok()) v42Detect(id); else { t.contactTried=true; } } }catch(e){}
+};
+setInterval(function(){ try{ var cut=Date.now()-15*60000; state.tasks.forEach(function(t){ if(!t.contactName&&!t.contactTried&&!t.contactManual&&!t.completed){ var born=Date.parse(t.entryTimestamp||''); if(born&&born>cut) v42Detect(t.id); } }); }catch(e){} },30000);
+
+// ── "Initiate another task" everywhere ──
+var _nt42=v40NewTask;
+v40NewTask=function(){ try{ if(typeof remClose==='function') remClose(); }catch(e){} try{ if(typeof locClose==='function') locClose(); }catch(e){} try{ v41Close(); }catch(e){} _nt42(); };
+function v42PillSync(){
+  try{
+    var tb=document.getElementById('taskDetailBox');
+    if(tb && !tb.querySelector('.v40-pill') && tb.querySelector('#tdDetails, .icard, .rem-row')){
+      var hdr=tb.querySelector('.fab-panel-hdr'); if(hdr){ var d=document.createElement('div'); d.innerHTML=v40PillHtml(); hdr.parentNode.insertBefore(d.firstChild,hdr.nextSibling); }
+    }
+    var db=document.getElementById('dhairyaBox'); if(db && db.innerHTML && !db.querySelector('.v40-pill')){ var d2=document.createElement('div'); d2.innerHTML=v40PillHtml(); db.appendChild(d2.firstChild); }
+    ['remOverlay','locOverlay'].forEach(function(id){ var o=document.getElementById(id); if(!o) return; var c=o.querySelector('.rem-card'); if(c && !c.querySelector('.v40-pill')){ var h=c.querySelector('.rem-hdr'); if(h){ var d3=document.createElement('div'); d3.innerHTML=v40PillHtml(); h.parentNode.insertBefore(d3.firstChild,h.nextSibling); } } });
+  }catch(e){}
+}
+setInterval(v42PillSync,700);
+document.addEventListener('DOMContentLoaded',function(){ try{ var tb=document.getElementById('taskDetailBox'); if(tb) new MutationObserver(v42PillSync).observe(tb,{childList:true}); }catch(e){} });
+// the reminder card: the pill sits in the top row, beside the counter and the close button
+var _dr42=deckRender;
+deckRender=function(){
+  _dr42();
+  try{
+    var old=document.querySelector('#deckOv .dk-btns .v40-pill'); if(old) old.remove();
+    var top=document.querySelector('#deckOv .dk-top'); if(top && !top.querySelector('.v40-pill')){ var d=document.createElement('div'); d.innerHTML=v40PillHtml(); var p=d.firstChild; p.classList.add('v42-dkpill'); top.insertBefore(p,top.lastElementChild); }
+  }catch(e){}
+};
+(function(){ window.addEventListener('load',function(){ setTimeout(function(){ try{ document.title='Karma Kshetra™ — DK · Chakra V42'; document.querySelectorAll('.app-ver').forEach(function(e){ e.textContent='V42'; }); }catch(e){} },5500); }); })();
 </script>
 
 <!-- KRISHNA MODE BADGE -->

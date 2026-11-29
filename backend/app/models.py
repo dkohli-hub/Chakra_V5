@@ -72,3 +72,7 @@ class Task(Base):
     contact_state = Column(Text, nullable=True)
     pin = Column(JSON, nullable=True)
     pin_ask = Column(Text, nullable=True)
+    # V42: person picked from the title automatically / set or cleared by DK / already tried
+    contact_auto = Column(Boolean, nullable=True)
+    contact_manual = Column(Boolean, nullable=True)
+    contact_tried = Column(Boolean, nullable=True)
