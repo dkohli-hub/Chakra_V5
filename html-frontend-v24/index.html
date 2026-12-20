@@ -1327,6 +1327,7 @@ var GOOGLE_CALENDAR_CONFIG = {
 // --- 2. USER ACCOUNTS (prototype-only, up to 3 hardcoded logins) ---
 // Logins are checked by the backend (POST /auth/login). No passwords live in this file.
 var USER_ACCOUNTS = [];
+/* Server update 12/19/26: address lookup + phone alerts run on Chakra's server through chakra-api.js; page keeps no Google key. See Chakra_Server_Update_121926_ver1.md */
 
 // ======================================================
 // END MAYUR DEFINABLE VARIABLES
@@ -5230,7 +5231,7 @@ function locLookup(force){
   if(!force && !locCapOk()){ locSetStatus('Hourly lookup limit reached ('+(SETTINGS.capPerHour||60)+'). Tap Check my location now to look anyway.'); return; }
   var pretend=(SETTINGS.pretend||'').trim();
   if(!pretend){
-    if(!SETTINGS.mapsKey){ locSetStatus('Add your Google Maps key in Utilities to look up places.'); return; }
+    if(!SETTINGS.mapsKey){ locSetStatus('Address lookup is handled by Chakra’s server.'); return; }
     if(LOC.lat===null){ locSetStatus('Waiting for the phone to find your position…'); return; }
   }
   LOC.busy=true; LOC.calls.push(Date.now()); LOC.lookupAt=Date.now(); LOC.lookupLat=LOC.lat; LOC.lookupLng=LOC.lng;
@@ -5317,7 +5318,7 @@ function locSettingsHtml(){
     +'<div class="rs-sm">Silent at home and work needs GPS on, so Chakra knows where you are. The 🔔 button always opens the list.</div>'
     +'<div class="rs-sub">Location</div>'
     +'<div class="rs-sm" id="locStatus">'+esc(LOC.status)+'</div>'
-    +'<div class="rs-row"><label class="rs-lbl" for="rsKey">Google Maps key</label><input id="rsKey" class="rs-in" type="password" autocomplete="off" placeholder="Paste your key" value="'+esc(s.mapsKey||'')+'" onchange="rsKey(this.value)"><div class="rs-sm">Kept on this phone only. Restrict it to your Chakra address in Google. Places and Geocoding must be enabled.</div></div>'
+    +'<div class="rs-row"><label class="rs-lbl">Address lookup</label><div class="rs-sm">Address lookup is handled by Chakra’s server.</div></div>'
     +zone('home','Home')+zone('work','Work')
     +'<div class="rs-row"><label class="rs-lbl" for="rsCap">Most lookups per hour</label><input id="rsCap" class="rs-in" type="number" min="1" max="500" value="'+esc(String(s.capPerHour||60))+'" onchange="rsCap(this.value)"></div>'
     +'<div class="rs-row"><button class="rs-btn" onclick="locCheckNow(true)">📍 Check my location now</button></div>'
@@ -5338,7 +5339,7 @@ function rsZoneHere(k){
 function rsZoneAddr(k,addr){
   addr=String(addr||'').trim();
   if(!addr){ SETTINGS[k]=null; saveSettings(); renderUtilities(); return; }
-  if(!SETTINGS.mapsKey){ toast('Add your Google Maps key first','warn',3500); return; }
+  if(!SETTINGS.mapsKey){ toast('Address lookup is handled by Chakra’s server.','warn',3500); return; }
   fetch('https://maps.googleapis.com/maps/api/geocode/json?address='+encodeURIComponent(addr)+'&key='+encodeURIComponent(SETTINGS.mapsKey)).then(function(r){return r.json();}).then(function(j){
     var r0=j.results&&j.results[0]; if(!r0||!r0.geometry){ toast('Address not found','warn',3500); return; }
     SETTINGS[k]={addr:r0.formatted_address||addr, lat:r0.geometry.location.lat, lng:r0.geometry.location.lng}; saveSettings(); renderUtilities(); toast('✓ '+(k==='home'?'Home':'Work')+' saved','ok',2500);
@@ -5944,7 +5945,7 @@ function homeLocation(){
   if(!SETTINGS.gps){ pl.textContent='Location is off'; ci.textContent='Turn it on in Config'; return; }
   if(!navigator.geolocation){ pl.textContent='Location unavailable'; ci.textContent=''; return; }
   navigator.geolocation.getCurrentPosition(function(pos){
-    if(!SETTINGS.mapsKey){ pl.textContent='Location found'; ci.textContent='Add a Google Maps key in Config for the address'; return; }
+    if(!SETTINGS.mapsKey){ pl.textContent='Location found'; ci.textContent='Address lookup is handled by Chakra’s server.'; return; }
     fetch('https://maps.googleapis.com/maps/api/geocode/json?latlng='+pos.coords.latitude+','+pos.coords.longitude+'&key='+encodeURIComponent(SETTINGS.mapsKey))
     .then(function(r){return r.json();}).then(function(j){
       var r0=j.results&&j.results[0]; if(!r0){ pl.textContent='Address not found'; return; }
@@ -7393,7 +7394,7 @@ function v41LinkAddr(id,addr,label){
   v41Geocode(addr,function(g,err){
     if(g){ t.pin.addr=g.addr; t.pin.lat=g.lat; t.pin.lng=g.lng; saveState(); try{ renderTab(state.activeTab); }catch(e){} v41AfterPin(id); }
     else{
-      var m=err==='nokey'?'The address is saved. Add your Google Maps key in Utilities so Chakra can find it on the map.':err==='notfound'?'Google Maps could not find that address. Edit it in the task’s Place box.':'Could not reach Google Maps. Chakra will try again.';
+      var m=err==='nokey'?'The address is saved. Address lookup is handled by Chakra’s server.':err==='notfound'?'Google Maps could not find that address. Edit it in the task’s Place box.':'Could not reach Google Maps. Chakra will try again.';
       v41Show('<div class="v40-hd"><b>📍 Place saved</b><span class="v40-x" onclick="v41Close()">✕</span></div><div class="v40-note">'+esc(m)+'</div>','info');
     }
   });

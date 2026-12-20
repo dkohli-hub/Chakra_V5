@@ -74,3 +74,5 @@ Serve this folder (`python -m http.server 8767`) and open
   Signing keys are made on first start and kept in `push_config`. Needs pywebpush (requirements.txt).
 - iPhone: alerts only work from the Home Screen icon (Share, Add to Home Screen), after the manifest exists.
 - Cannot do: place-based reminders while the phone is locked (a web page cannot track location in the background).
+
+2026-12-19 (re-save, still V44): the build chat applied Chakra_Server_Update_121926_ver1.md: one code comment, and the obsolete "Google Maps key" box/messages now say address lookup is handled by Chakra's server. Same version number; adapter contract checked (see the note's section 3).
