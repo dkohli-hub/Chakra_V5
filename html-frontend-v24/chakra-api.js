@@ -378,6 +378,43 @@
     setTimeout(function () { window.aiPing(); }, 300);   // the page pinged /api/ai at start; ask again the right way
   }
 
+  // ── Address lookup and nearby places go through Chakra's server (Google key kept there) ──
+  // The page asks Google directly with a key typed into Config. Those two calls are sent to the
+  // backend instead, which holds the key. The reply is Google's own, so the page reads it as before.
+  (function () {
+    var realFetch = window.fetch.bind(window);
+    function auth() { var h = { 'Content-Type': 'application/json' }; if (token) h.Authorization = 'Bearer ' + token; return h; }
+    window.fetch = function (input, init) {
+      try {
+        var u = typeof input === 'string' ? input : (input && input.url) || '';
+        if (u.indexOf('https://maps.googleapis.com/maps/api/geocode/json') === 0) {
+          var qs = new URLSearchParams(u.split('?')[1] || ''); qs.delete('key');
+          return realFetch(API + '/geo/geocode?' + qs.toString(), { headers: auth() });
+        }
+        if (u.indexOf('https://places.googleapis.com/v1/places:searchNearby') === 0) {
+          var c = JSON.parse(init.body).locationRestriction.circle;
+          return realFetch(API + '/geo/places-nearby', { method: 'POST', headers: auth(),
+            body: JSON.stringify({ lat: c.center.latitude, lng: c.center.longitude, radius: c.radius }) });
+        }
+      } catch (e) {}
+      return realFetch(input, init);
+    };
+    // The page stops with "Add a Google Maps key" when no key is saved. The server holds the key now,
+    // so give the page a placeholder (never sent anywhere: the calls above drop it).
+    var htmlLoadSettings = window.loadSettings;
+    if (typeof htmlLoadSettings === 'function') {
+      window.loadSettings = function () {
+        var r = htmlLoadSettings.apply(this, arguments);
+        try { if (SETTINGS && !SETTINGS.mapsKey) SETTINGS.mapsKey = 'kept-on-server'; } catch (e) {}
+        return r;
+      };
+    }
+  })();
+
+  // Used by chakra-push.js (phone alerts).
+  window.__chakra = { api: API, token: function () { return token; }, request: request };
+  (function () { var s = document.createElement('script'); s.src = 'chakra-push.js'; document.body.appendChild(s); })();
+
   window.loadState = function () {
     var ldr = document.getElementById('loader'); if (ldr) ldr.style.display = 'flex';
     syncLbl('⟳ loading…', 'var(--teal2)');
@@ -399,6 +436,8 @@
       buildTabBar(); updateHeader(); renderTab('today');
       // V24: start the reminders bell and Location AI mode, as the page's own loadState does.
       try { remInit(); } catch (e) {}
+      // the home page looked up the address before sign-in on a fresh phone: look again now
+      try { homeLocation(); } catch (e) {}
     });
   };
 

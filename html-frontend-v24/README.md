@@ -60,3 +60,17 @@ Static site: root directory `html-frontend-v24`, no build command, publish direc
 
 Serve this folder (`python -m http.server 8767`) and open
 `http://localhost:8767/?api=http://localhost:8000` to point it at a local backend.
+
+2026-12-19: address lookup on the server + phone alerts (adapter + backend; index.html untouched)
+- `chakra-api.js` now sends the page's Google Geocoding and Places (New) calls to the backend
+  (`/geo/geocode`, `/geo/places-nearby`), which holds the key. Needs env `GOOGLE_MAPS_API_KEY` on the API
+  service (optional `GEO_DAILY_CAP`, default 1000). The page's "Google Maps key" box is no longer needed;
+  the adapter fills a placeholder so the page does not ask for one.
+- Phone alerts (web push, works on a locked phone): `sw.js`, `manifest.json`, `icon-180.png`, `chakra-push.js`
+  (loaded by chakra-api.js; adds "Phone alerts" and "Test address lookup" buttons at the bottom of Utilities).
+  Backend: `app/push.py` (checks every 30 s; a task with a due time alerts when the time arrives, plus one
+  "Today" summary from 8 AM Chicago time; Karya + open only, skips snoozed/ignored; shows the short title),
+  `app/routers/push.py`, new tables `push_config`, `push_subscriptions`, `push_sent` (created at startup).
+  Signing keys are made on first start and kept in `push_config`. Needs pywebpush (requirements.txt).
+- iPhone: alerts only work from the Home Screen icon (Share, Add to Home Screen), after the manifest exists.
+- Cannot do: place-based reminders while the phone is locked (a web page cannot track location in the background).

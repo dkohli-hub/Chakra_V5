@@ -76,3 +76,31 @@ class Task(Base):
     contact_auto = Column(Boolean, nullable=True)
     contact_manual = Column(Boolean, nullable=True)
     contact_tried = Column(Boolean, nullable=True)
+
+
+# Phone alerts (web push). New tables only: nothing here touches the tasks table.
+class PushConfig(Base):
+    """Small key/value store. Holds the server's own push signing keys (made on first start)."""
+    __tablename__ = "push_config"
+
+    k = Column(String(50), primary_key=True)
+    v = Column(Text, nullable=False)
+
+
+class PushSubscription(Base):
+    """One row per phone that turned alerts on. The endpoint is the address Apple/Google gave that phone."""
+    __tablename__ = "push_subscriptions"
+
+    endpoint = Column(Text, primary_key=True)
+    user_id = Column(String, nullable=False, index=True)
+    p256dh = Column(Text, nullable=False)
+    auth = Column(Text, nullable=False)
+    created_at = Column(DateTime(timezone=True), server_default=func.now())
+
+
+class PushSent(Base):
+    """Which alerts already went out, so a restart never sends the same one twice."""
+    __tablename__ = "push_sent"
+
+    key = Column(String(200), primary_key=True)
+    sent_at = Column(DateTime(timezone=True), server_default=func.now())
