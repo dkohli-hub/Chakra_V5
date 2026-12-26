@@ -20,7 +20,7 @@ def create_token(user_id: str, display_name: str) -> str:
 async def login(req: LoginRequest):
     users = settings.get_user_accounts()
     match = next(
-        (u for u in users if u["id"].lower() == req.user_id.lower() and u["password"] == req.password),
+        (u for u in users if u["id"].lower() == req.user_id.lower() and (not settings.REQUIRE_PASSWORD or u["password"] == req.password)),
         None,
     )
     if not match:

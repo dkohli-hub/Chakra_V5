@@ -353,13 +353,22 @@
     setTimeout(function () { var i = document.getElementById('signinPw'); if (i) i.focus(); }, 50);
   }
 
+  // No password (DK, 2026-12-24): sign in silently; if the server asks for a password again
+  // (REQUIRE_PASSWORD=true), fall back to the password box.
+  function autoLogin() {
+    request('POST', '/auth/login', { user_id: 'dk', password: '' }).then(function (res) {
+      token = res.access_token; saveToken(res);
+      openChakra(res.user_id, res.display_name);
+    }, function () { askPassword(); });
+  }
+
   window.enterChakra = function () {
     if (currentUser && token) { openChakra(currentUser.id, currentUser.displayName); return; }
     var s = loadSavedToken();
     if (s) { token = s.token; openChakra(s.user, s.name); return; }
     var box = document.getElementById('signinBox');
     if (box && box.style.display === 'flex') return;   // the box is open: its own Enter button submits
-    askPassword();
+    autoLogin();
   };
   window.attemptLogin = window.enterChakra;
 

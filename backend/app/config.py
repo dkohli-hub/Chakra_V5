@@ -19,6 +19,9 @@ class Settings(BaseSettings):
     # Needed when ANTHROPIC_API_KEY is not scoped to a workspace: Anthropic then requires the
     # workspace id (wrkspc_...) on every request. Leave empty for a workspace-scoped key.
     ANTHROPIC_WORKSPACE_ID: str = ""
+    # DK chose (2026-12-24) to have no password: the login accepts any password for a known user id.
+    # Set REQUIRE_PASSWORD=true on the server to turn the password check back on.
+    REQUIRE_PASSWORD: bool = False
     USER_ACCOUNTS: str = '[{"id":"dk","password":"CHANGE_ME_1","displayName":"DK"}]'
 
     def get_user_accounts(self):
